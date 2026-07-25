@@ -1,0 +1,48 @@
+---
+interface LinkItem {
+  readonly label: string;
+  readonly href: `/${string}`;
+}
+
+interface Props {
+  heading?: string;
+  links: readonly LinkItem[];
+  headingLevel?: "h2" | "h3";
+}
+
+const { heading = "Related pages", links, headingLevel: Heading = "h2" } = Astro.props;
+---
+
+<nav class="internal-links" aria-labelledby="internal-links-heading">
+  <Heading id="internal-links-heading">{heading}</Heading>
+  <ul>
+    {
+      links.map((link) => (
+        <li>
+          <a href={link.href}>{link.label}</a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .internal-links ul {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .internal-links a {
+    display: inline-block;
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .internal-links a:hover {
+    text-decoration: underline;
+  }
+</style>

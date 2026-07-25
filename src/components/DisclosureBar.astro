@@ -1,0 +1,24 @@
+---
+import { SITE_CONFIG } from "@config/site";
+---
+
+<div class="disclosure-bar" role="note">
+  <p>{SITE_CONFIG.disclosure}</p>
+</div>
+
+<style>
+  .disclosure-bar {
+    background: var(--color-warning-bg);
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.5rem 1.125rem;
+    text-align: center;
+  }
+
+  .disclosure-bar p {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    max-width: var(--content-width);
+    margin-inline: auto;
+  }
+</style>

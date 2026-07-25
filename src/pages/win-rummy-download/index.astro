@@ -1,0 +1,177 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import ApkDownloadBox from "@components/ApkDownloadBox.astro";
+import SafetyChecklist from "@components/SafetyChecklist.astro";
+import FaqList from "@components/FaqList.astro";
+import ReviewMeta from "@components/ReviewMeta.astro";
+import InternalLinks from "@components/InternalLinks.astro";
+import type { Faq } from "@app-types/content";
+
+const faqs: readonly Faq[] = [
+  {
+    question: "Where does the Win Rummy download come from?",
+    answer:
+      "The reviewed source distributes an APK file from an external host rather than the Google Play Store. Details of the host we reviewed are shown in the download box on this page.",
+  },
+  {
+    question: "Does clicking the download button start an automatic download?",
+    answer:
+      "No. The button takes you to the external provider's page. We do not trigger automatic downloads, redirects or hidden destinations from this site.",
+  },
+  {
+    question: "What should I check before installing?",
+    answer:
+      "Run through the safety checklist on this page — package ID, publisher, permissions, source domain and privacy policy — before installing any APK.",
+  },
+  {
+    question: "Do I need to enable a setting before I can install the APK?",
+    answer:
+      "Most Android devices block installs from outside the Play Store by default. You'll typically need to allow installs from the specific browser or file manager app you use to open the file. The exact menu path varies by Android version and device manufacturer.",
+  },
+  {
+    question: "Is it normal for Android to show a warning before installing?",
+    answer:
+      "Yes. Android shows a standard warning for any app installed outside the Play Store, regardless of the app. That warning is not specific to Win Rummy and does not by itself confirm the file is safe or unsafe.",
+  },
+  {
+    question: "What should I do if the download or install looks different from what's described here?",
+    answer:
+      "Stop and don't install. A source page or install flow that doesn't match what we've documented is a reason to hold off and recheck our latest safety information rather than proceed anyway.",
+  },
+];
+---
+
+<BaseLayout
+  title="Win Rummy Download: Installation Source & Safety Steps"
+  description="How to download and install the Win Rummy APK: the source we reviewed, the step-by-step install flow, and the safety checks to run before and after installing."
+  canonicalPath="/win-rummy-download/"
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: "Home", path: "/" },
+        { label: "Win Rummy Download", path: "/win-rummy-download/" },
+      ]}
+    />
+
+    <h1>Win Rummy Download</h1>
+
+    <section aria-labelledby="apk-download-title">
+      <ApkDownloadBox />
+    </section>
+
+    <section aria-labelledby="download-intro-heading">
+      <h2 id="download-intro-heading">Before you download</h2>
+      <p>
+        Win Rummy is distributed as an Android APK from an external source rather than the
+        Google Play Store. This page links to the source we reviewed and lists the checks
+        worth running first.
+      </p>
+      <p>
+        Because the app sits outside the Play Store, installing it involves a few extra
+        steps compared to a typical Play Store install, and a few extra risks worth
+        understanding before you start. The rest of this page walks through the process
+        step by step and the safety checks to run at each stage.
+      </p>
+    </section>
+
+    <section aria-labelledby="download-steps-heading">
+      <h2 id="download-steps-heading">How the download and install process generally works</h2>
+      <p>
+        The exact screens vary by Android version and device manufacturer, but the overall
+        flow for installing an APK from outside the Play Store generally looks like this:
+      </p>
+      <ol>
+        <li>
+          <strong>Visit the source page.</strong> Use the button above rather than a link
+          from an ad, a forwarded message or a search result you haven't cross-checked
+          against this page.
+        </li>
+        <li>
+          <strong>Download the file.</strong> Your browser will typically show a download
+          notification once the file finishes downloading, rather than opening
+          automatically.
+        </li>
+        <li>
+          <strong>Allow installs from this source, if prompted.</strong> Most Android
+          devices block installs from outside the Play Store by default. You'll usually be
+          prompted to allow installs from the specific app you used to open the file (your
+          browser or file manager), which is a per-app permission rather than a permanent,
+          global setting.
+        </li>
+        <li>
+          <strong>Review the permissions screen before confirming.</strong> Android shows
+          the permissions the app is requesting before installation completes. This is the
+          point to stop if anything looks unrelated to a card-game app.
+        </li>
+        <li>
+          <strong>Install and do a first-run check.</strong> After installation, check that
+          the app's stated publisher, version and package details match what's documented
+          on this site before entering any account or payment information.
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="safety-heading">
+      <SafetyChecklist headingLevel="h2" />
+    </section>
+
+    <section aria-labelledby="after-install-heading">
+      <h2 id="after-install-heading">After you install</h2>
+      <p>
+        Installing the file isn't the end of the safety check. A few things are worth
+        confirming once the app is on your device, before you fund an account or play for
+        real money:
+      </p>
+      <ul>
+        <li>
+          Check the app's settings or "about" screen for a stated publisher and version
+          number, and compare it against what we've documented.
+        </li>
+        <li>
+          Watch for permission requests that appear during use rather than at install time
+          — a request for access unrelated to gameplay is worth questioning.
+        </li>
+        <li>
+          Confirm any deposit or withdrawal flow routes through a named, checkable payment
+          provider rather than an unfamiliar or unbranded page.
+        </li>
+        <li>
+          Keep a record of the source you downloaded from and the date, in case you need to
+          reference it later — for example if the app behaves unexpectedly or you need to
+          report an issue.
+        </li>
+      </ul>
+      <p>
+        If anything at this stage doesn't match what's described on this site, we recommend
+        uninstalling the app rather than proceeding, and re-checking our
+        <a href="/win-rummy-safety/">safety page</a> for the current guidance.
+      </p>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <FaqList faqs={faqs} />
+    </section>
+
+    <section aria-labelledby="review-meta-heading">
+      <ReviewMeta
+        verificationScope="External download source page and stated installation flow. No APK file was installed as part of this review."
+      />
+    </section>
+
+    <section aria-labelledby="internal-links-heading">
+      <InternalLinks
+        links={[
+          { label: "Win Rummy APK", href: "/win-rummy-apk/" },
+          { label: "Win Rummy App", href: "/win-rummy-app/" },
+          { label: "Win Rummy Safety", href: "/win-rummy-safety/" },
+          {
+            label: "Identify Fake Download Links",
+            href: "/app-verification/how-to-identify-fake-download-links/",
+          },
+        ]}
+      />
+    </section>
+  </div>
+</BaseLayout>

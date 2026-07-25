@@ -1,0 +1,105 @@
+---
+import { Image } from "astro:assets";
+import { formatDisplayDate } from "@lib/dates";
+import heroBanner from "../assets/hero-banner.png";
+
+interface CtaLink {
+  readonly label: string;
+  readonly href: `/${string}`;
+}
+
+interface Props {
+  heading: string;
+  paragraphs: readonly [string, string];
+  lastReviewed: string;
+  primaryCta: CtaLink;
+  secondaryCta: CtaLink;
+}
+
+const { heading, paragraphs, lastReviewed, primaryCta, secondaryCta } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero__content">
+    <h1 id="hero-heading">{heading}</h1>
+
+    {paragraphs.map((paragraph) => <p class="hero__paragraph">{paragraph}</p>)}
+
+    <p class="hero__reviewed">
+      Last reviewed: <time datetime={lastReviewed}>{formatDisplayDate(lastReviewed)}</time>
+    </p>
+
+    <div class="hero__actions">
+      <a href={primaryCta.href} class="button button--primary">{primaryCta.label}</a>
+      <a href={secondaryCta.href} class="button button--secondary">{secondaryCta.label}</a>
+    </div>
+  </div>
+
+  <div class="hero__media">
+    <Image src={heroBanner} alt="" width={320} height={360} loading="eager" fetchpriority="high" />
+  </div>
+</section>
+
+<style>
+  .hero {
+    max-width: var(--content-width);
+    padding-block: 2rem 1.5rem;
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .hero__content {
+    max-width: var(--reading-width);
+  }
+
+  .hero__media {
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero__media :global(img) {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+  }
+
+  .hero h1 {
+    font-size: 2.125rem;
+    line-height: 1.2;
+    margin: 0 0 1rem;
+  }
+
+  .hero__paragraph {
+    font-size: 1.0625rem;
+    color: var(--color-text-secondary);
+    margin: 0 0 0.75rem;
+  }
+
+  .hero__reviewed {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    margin: 0.5rem 0 1.5rem;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 62rem) {
+    .hero {
+      grid-template-columns: minmax(0, var(--reading-width)) 1fr;
+      gap: 2rem;
+    }
+
+    .hero__media {
+      justify-content: flex-end;
+    }
+
+    .hero h1 {
+      font-size: 3.25rem;
+    }
+  }
+</style>

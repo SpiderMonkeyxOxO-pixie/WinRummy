@@ -1,0 +1,131 @@
+---
+import { APK_CONFIG } from "@config/apk";
+import { validateApkConfig } from "@lib/validation";
+import { formatDisplayDate } from "@lib/dates";
+
+interface Props {
+  headingLevel?: "h2" | "h3";
+  compact?: boolean;
+  headingId?: string;
+}
+
+const {
+  headingLevel: Heading = "h2",
+  compact = false,
+  headingId = "apk-download-title",
+} = Astro.props;
+
+validateApkConfig(APK_CONFIG);
+
+const rel = APK_CONFIG.isAffiliate
+  ? "sponsored nofollow noopener noreferrer"
+  : "nofollow noopener noreferrer";
+
+const disclosure = APK_CONFIG.isAffiliate
+  ? "Disclosure: This is an external partner link. WinRummyIndia.com may receive compensation from eligible referrals. The external provider controls the app file, account process and service."
+  : "You are leaving WinRummyIndia.com. The APK is hosted by an external provider. Check the publisher, package ID, file source and requested permissions before installation.";
+---
+
+<section
+  class:list={["apk-download-box", { "apk-download-box--compact": compact }]}
+  aria-labelledby={headingId}
+>
+  <p class="eyebrow">
+    {APK_CONFIG.isAffiliate ? "External partner link" : "External APK access"}
+  </p>
+
+  <Heading id={headingId}>Win Rummy APK source</Heading>
+
+  <p class="apk-download-box__disclosure">
+    {disclosure}
+  </p>
+
+  <dl class="apk-download-box__meta">
+    <div>
+      <dt>External host</dt>
+      <dd>{APK_CONFIG.host}</dd>
+    </div>
+
+    <div>
+      <dt>Verification status</dt>
+      <dd>{APK_CONFIG.verificationStatus}</dd>
+    </div>
+
+    <div>
+      <dt>Last checked</dt>
+      <dd>
+        <time datetime={APK_CONFIG.lastChecked}>
+          {formatDisplayDate(APK_CONFIG.lastChecked)}
+        </time>
+      </dd>
+    </div>
+
+    <div>
+      <dt>File format</dt>
+      <dd>{APK_CONFIG.fileFormat}</dd>
+    </div>
+  </dl>
+
+  <a href={APK_CONFIG.url} class="apk-download-button" target="_blank" rel={rel}>
+    {APK_CONFIG.buttonLabel}
+  </a>
+</section>
+
+<style>
+  .apk-download-box {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 1.5rem;
+    margin-block: 1.5rem;
+  }
+
+  .apk-download-box .eyebrow {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    color: var(--color-secondary);
+    margin: 0 0 0.5rem;
+  }
+
+  .apk-download-box h2,
+  .apk-download-box h3 {
+    margin: 0 0 0.75rem;
+  }
+
+  .apk-download-box__disclosure {
+    color: var(--color-text-secondary);
+    font-size: 0.9375rem;
+    margin: 0 0 1.25rem;
+  }
+
+  .apk-download-box__meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem 1.25rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .apk-download-box__meta dt {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin: 0 0 0.125rem;
+  }
+
+  .apk-download-box__meta dd {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    word-break: break-word;
+  }
+
+  .apk-download-box--compact {
+    padding: 1.125rem;
+  }
+
+  .apk-download-box--compact .apk-download-box__meta {
+    display: none;
+  }
+</style>

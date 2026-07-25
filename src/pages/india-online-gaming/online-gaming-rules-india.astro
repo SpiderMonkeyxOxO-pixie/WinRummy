@@ -1,0 +1,73 @@
+---
+import ContentLayout from "@layouts/ContentLayout.astro";
+import SourceList from "@components/SourceList.astro";
+import ReviewMeta from "@components/ReviewMeta.astro";
+import InternalLinks from "@components/InternalLinks.astro";
+import { SITE_SOURCES } from "@data/sources";
+---
+
+<ContentLayout
+  title="Online Gaming Rules in India: A Neutral Overview"
+  description="A neutral, non-legal-advice overview of how online real-money gaming is regulated across Indian states, and where the rules can vary."
+  canonicalPath="/india-online-gaming/online-gaming-rules-india/"
+  type="article"
+  publishedAt="2026-07-25"
+  updatedAt="2026-07-25"
+  breadcrumbs={[
+    { label: "Home", path: "/" },
+    { label: "India Online Gaming", path: "/india-online-gaming/" },
+    {
+      label: "Online Gaming Rules India",
+      path: "/india-online-gaming/online-gaming-rules-india/",
+    },
+  ]}
+>
+  <h1>Online Gaming Rules in India</h1>
+
+  <p>
+    India does not have a single, uniform national law covering all online real-money
+    games. Gambling and betting are primarily state subjects, which means rules can differ
+    significantly depending on where you are located.
+  </p>
+
+  <h2>Key themes across states</h2>
+  <ul>
+    <li>
+      Games classified as requiring predominant "skill" are generally treated differently
+      from games of pure chance.
+    </li>
+    <li>
+      Some states have introduced specific restrictions or licensing requirements for
+      online real-money gaming operators.
+    </li>
+    <li>
+      National-level IT rules have also introduced obligations for online gaming
+      intermediaries in some categories.
+    </li>
+  </ul>
+
+  <h2>What this means for you</h2>
+  <p>
+    Rules can change, and enforcement varies. This page is general information, not legal
+    advice, and does not constitute a legality determination for any specific platform,
+    including Win Rummy. See our
+    <a href="/win-rummy-legal-india/">Win Rummy legal information page</a> for how this applies
+    specifically to that platform.
+  </p>
+
+  <SourceList sources={SITE_SOURCES} />
+
+  <ReviewMeta
+    verificationScope="Publicly available government sources on online gaming regulation. General information only, not legal advice."
+  />
+
+  <InternalLinks
+    links={[
+      { label: "Win Rummy Legal in India", href: "/win-rummy-legal-india/" },
+      {
+        label: "Online Money Game vs Social Game",
+        href: "/india-online-gaming/online-money-game-vs-social-game/",
+      },
+    ]}
+  />
+</ContentLayout>

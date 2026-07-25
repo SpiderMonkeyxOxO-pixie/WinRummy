@@ -1,0 +1,70 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import ApkDownloadBox from "@components/ApkDownloadBox.astro";
+import ReviewMeta from "@components/ReviewMeta.astro";
+import InternalLinks from "@components/InternalLinks.astro";
+import { LISTED_GAMES } from "@data/games";
+
+export function getStaticPaths() {
+  return LISTED_GAMES.map((game) => ({
+    params: { slug: game.slug },
+    props: { game },
+  }));
+}
+
+const { game } = Astro.props;
+const canonicalPath = `/win-rummy-games/${game.slug}/` as const;
+---
+
+<BaseLayout
+  title={`${game.name} on Win Rummy: Listing Details & Download`}
+  description={`Independent information on ${game.name} as listed on the Win Rummy platform, including category, what the platform claims, and external download access.`}
+  canonicalPath={canonicalPath}
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: "Home", path: "/" },
+        { label: "Win Rummy Games", path: "/win-rummy-games/" },
+        { label: game.name, path: canonicalPath },
+      ]}
+    />
+
+    <h1>{game.name} on Win Rummy</h1>
+
+    <section aria-labelledby="game-overview-heading">
+      <h2 id="game-overview-heading">Listing overview</h2>
+      <p class="eyebrow">{game.category}</p>
+      <p>
+        <strong>Platform claim:</strong> {game.description}
+      </p>
+      <p>
+        <strong>Unresolved information:</strong> Specific rules, odds, real-money mechanics
+        and fairness/RNG details for {game.name} were not independently verified as part of
+        this review.
+      </p>
+    </section>
+
+    <section aria-labelledby="game-download-title">
+      <h2 id="game-download-title" class="visually-hidden">Download access</h2>
+      <ApkDownloadBox headingLevel="h3" compact />
+    </section>
+
+    <section aria-labelledby="review-meta-heading">
+      <ReviewMeta
+        verificationScope={`The platform's own listing page for ${game.name}. Individual game rules, odds and real-money mechanics were not independently tested.`}
+      />
+    </section>
+
+    <section aria-labelledby="internal-links-heading">
+      <InternalLinks
+        links={[
+          { label: "All Win Rummy Games", href: "/win-rummy-games/" },
+          { label: "Win Rummy App", href: "/win-rummy-app/" },
+          { label: "Win Rummy Safety", href: "/win-rummy-safety/" },
+        ]}
+      />
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Disallow: /search/
+Disallow: /*?s=
+Disallow: /*?ref=
+Disallow: /*?utm_
+
+Sitemap: https://winrummyindia.com/sitemap-index.xml

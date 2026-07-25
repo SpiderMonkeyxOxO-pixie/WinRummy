@@ -1,0 +1,54 @@
+---
+import type { Game } from "@app-types/content";
+
+interface Props {
+  game: Game;
+}
+
+const { game } = Astro.props;
+const href = `/win-rummy-games/${game.slug}/` as const;
+---
+
+<article class="game-card">
+  <p class="eyebrow">{game.category}</p>
+  <h3><a href={href}>{game.name}</a></h3>
+  <p class="game-card__description">{game.description}</p>
+  <a href={href} class="game-card__link">View game details →</a>
+</article>
+
+<style>
+  .game-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 1.25rem;
+  }
+
+  .game-card h3 {
+    margin: 0 0 0.375rem;
+    font-size: 1.0625rem;
+  }
+
+  .game-card h3 a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .game-card h3 a:hover {
+    color: var(--color-primary);
+  }
+
+  .game-card__description {
+    margin: 0 0 0.75rem;
+    color: var(--color-text-secondary);
+    font-size: 0.9375rem;
+  }
+
+  .game-card__link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+</style>

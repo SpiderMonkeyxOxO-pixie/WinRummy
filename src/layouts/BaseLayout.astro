@@ -1,0 +1,53 @@
+---
+import SeoHead from "@components/SeoHead.astro";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import DisclosureBar from "@components/DisclosureBar.astro";
+import { SITE_CONFIG } from "@config/site";
+import {
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+  serializeJsonLd,
+} from "@lib/jsonLd";
+import type { SeoProps } from "@app-types/seo";
+import "@styles/global.css";
+import "@styles/components.css";
+import "@styles/print.css";
+
+type Props = SeoProps;
+
+const seoProps = Astro.props;
+const organizationSchema = buildOrganizationSchema();
+const webSiteSchema = buildWebSiteSchema();
+---
+
+<!doctype html>
+<html lang={SITE_CONFIG.language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SeoHead {...seoProps} />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={serializeJsonLd(organizationSchema)}
+    />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={serializeJsonLd(webSiteSchema)}
+    />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <Header />
+    <DisclosureBar />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

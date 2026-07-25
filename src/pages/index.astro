@@ -1,0 +1,147 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Hero from "@components/Hero.astro";
+import AppFacts from "@components/AppFacts.astro";
+import ApkDownloadBox from "@components/ApkDownloadBox.astro";
+import IdentityTable from "@components/IdentityTable.astro";
+import SafetyChecklist from "@components/SafetyChecklist.astro";
+import UpdateCard from "@components/UpdateCard.astro";
+import GameCard from "@components/GameCard.astro";
+import FaqList from "@components/FaqList.astro";
+import ReviewMeta from "@components/ReviewMeta.astro";
+import SocialLinks from "@components/SocialLinks.astro";
+import { APP_FACTS } from "@data/appFacts";
+import { LISTED_GAMES } from "@data/games";
+import { HOMEPAGE_FAQS } from "@data/faqs";
+import { SITE_CONFIG } from "@config/site";
+import { UNKNOWN_VALUE } from "@app-types/content";
+import { getUpdateImage } from "@lib/updateImages";
+
+const allUpdates = await getCollection("updates", ({ data }) => !data.draft);
+const latestUpdates = allUpdates
+  .sort(
+    (a, b) =>
+      new Date(b.data.publishedAt).getTime() - new Date(a.data.publishedAt).getTime(),
+  )
+  .slice(0, 3);
+
+const identityRows = [
+  { label: "Domain reviewed", value: "winrummyindia.com" },
+  { label: "App name", value: "Win Rummy" },
+  { label: "Package ID", value: UNKNOWN_VALUE },
+  { label: "Publisher", value: "WinRummy" },
+  { label: "Privacy-policy owner", value: UNKNOWN_VALUE },
+  { label: "Support contact", value: UNKNOWN_VALUE },
+  { label: "Source domain", value: "winrummyindia.com" },
+  { label: "File signature status", value: UNKNOWN_VALUE },
+  { label: "Last checked", value: SITE_CONFIG.lastReviewed },
+];
+---
+
+<BaseLayout
+  title={SITE_CONFIG.defaultTitle}
+  description={SITE_CONFIG.defaultDescription}
+  canonicalPath="/"
+>
+  <div class="container">
+    <Hero
+      heading="Win Rummy India: App Information and Safety Guide"
+      paragraphs={[
+        "WinRummyIndia.com is an independent information resource covering the Win Rummy name, app access, APK details, listed games and safety checks for users in India.",
+        "We separate what the platform claims from what we could independently confirm, and we mark unresolved details clearly rather than guessing.",
+      ]}
+      lastReviewed={SITE_CONFIG.lastReviewed}
+      primaryCta={{ label: "View App Information", href: "/win-rummy-app/" }}
+      secondaryCta={{ label: "Check APK Details", href: "/win-rummy-apk/" }}
+    />
+
+    <section aria-labelledby="apk-download-title">
+      <ApkDownloadBox />
+    </section>
+
+    <section aria-labelledby="what-is-heading">
+      <h2 id="what-is-heading">What is Win Rummy?</h2>
+      <p>
+        <strong>Platform claim:</strong> The reviewed app markets itself as a rummy and card-games
+        platform aimed at Indian users, distributed as an APK file outside the Google Play Store.
+      </p>
+      <p>
+        <strong>Independently observed fact:</strong> The reviewed page currently lists an external
+        APK download rather than a Play Store listing, and states a set of game categories on
+        its own marketing pages. Page metadata lists the publisher as WinRummy, version 1.0.0,
+        a file size of 35–53 MB, and a minimum device requirement of 3 GB RAM and 32 GB storage.
+      </p>
+      <p>
+        <strong>Unresolved information:</strong> A matching package ID and code-signing detail
+        could not be independently confirmed at the time of this review.
+      </p>
+    </section>
+
+    <section aria-labelledby="identity-table-heading">
+      <IdentityTable rows={identityRows} heading="Identity section" />
+    </section>
+
+    <section aria-labelledby="games-heading">
+      <h2 id="games-heading">Games section</h2>
+      <p>The platform lists the following game categories on its own pages.</p>
+      <div class="card-grid">
+        {LISTED_GAMES.map((game) => <GameCard game={game} />)}
+      </div>
+    </section>
+
+    <section aria-labelledby="safety-checklist-heading">
+      <SafetyChecklist />
+    </section>
+
+    <section aria-labelledby="india-info-heading">
+      <h2 id="india-info-heading">India regulatory information</h2>
+      <p>
+        Online rummy is generally treated as a game of skill in most Indian states, but
+        rules vary by state, continue to evolve, and are not the same as a guarantee of
+        legality for any specific platform. We do not make absolute legal guarantees.
+      </p>
+      <p>
+        <a href="/win-rummy-legal-india/">Read our full India legal information page →</a>
+      </p>
+    </section>
+
+    <section aria-labelledby="updates-heading">
+      <h2 id="updates-heading">Latest updates</h2>
+      <div class="card-grid">
+        {
+          latestUpdates.map((update) => (
+            <UpdateCard
+              title={update.data.title}
+              description={update.data.description}
+              publishedAt={update.data.publishedAt}
+              href={`/updates/${update.slug}/`}
+              {...(update.data.featuredImage
+                ? { image: getUpdateImage(update.data.featuredImage) }
+                : {})}
+            />
+          ))
+        }
+      </div>
+      <p><a href="/updates/">View all updates →</a></p>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <FaqList faqs={HOMEPAGE_FAQS} />
+    </section>
+
+    <section aria-labelledby="social-links-title">
+      <SocialLinks />
+    </section>
+
+    <section aria-labelledby="review-meta-heading">
+      <ReviewMeta
+        verificationScope="Platform claims, publicly available pages and general India regulatory information. No account access, payments or internal systems were reviewed."
+      />
+    </section>
+
+    <section aria-labelledby="quick-facts-heading">
+      <AppFacts facts={APP_FACTS} />
+    </section>
+  </div>
+</BaseLayout>

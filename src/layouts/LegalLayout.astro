@@ -1,0 +1,45 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { formatDisplayDate } from "@lib/dates";
+import type { SeoProps } from "@app-types/seo";
+
+interface Props extends SeoProps {
+  heading: string;
+  lastUpdated: string;
+}
+
+const { heading, lastUpdated, ...seoProps } = Astro.props;
+---
+
+<BaseLayout {...seoProps}>
+  <div class="container legal-layout">
+    <h1>{heading}</h1>
+    <p class="legal-layout__updated">
+      Last updated: <time datetime={lastUpdated}>{formatDisplayDate(lastUpdated)}</time>
+    </p>
+    <div class="legal-layout__body">
+      <slot />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal-layout {
+    max-width: var(--reading-width);
+    padding-block: 1.75rem 3rem;
+  }
+
+  .legal-layout__updated {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .legal-layout__body :global(h2) {
+    margin-top: 2rem;
+  }
+
+  .legal-layout__body :global(p) {
+    color: var(--color-text-secondary);
+  }
+</style>

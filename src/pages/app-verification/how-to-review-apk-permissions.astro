@@ -1,0 +1,80 @@
+---
+import ContentLayout from "@layouts/ContentLayout.astro";
+import ReviewMeta from "@components/ReviewMeta.astro";
+import InternalLinks from "@components/InternalLinks.astro";
+---
+
+<ContentLayout
+  title="How to Review Android APK Permissions"
+  description="Understand which Android app permissions are reasonable for a card-game app and which ones — like SMS or call-log access — deserve extra scrutiny."
+  canonicalPath="/app-verification/how-to-review-apk-permissions/"
+  type="article"
+  publishedAt="2026-07-25"
+  updatedAt="2026-07-25"
+  breadcrumbs={[
+    { label: "Home", path: "/" },
+    { label: "App Verification", path: "/app-verification/" },
+    {
+      label: "How to Review APK Permissions",
+      path: "/app-verification/how-to-review-apk-permissions/",
+    },
+  ]}
+>
+  <h1>How to Review APK Permissions</h1>
+
+  <p>
+    Android shows a list of requested permissions during installation. Reviewing this list
+    before you tap "install" is one of the fastest checks you can run.
+  </p>
+
+  <h2>Reasonable for most card-game apps</h2>
+  <ul>
+    <li>Network access, for connecting to game servers</li>
+    <li>Storage access, for saving app data or images</li>
+    <li>Notification access, for game or promotional alerts</li>
+  </ul>
+
+  <h2>Worth questioning</h2>
+  <ul>
+    <li>SMS read or send access</li>
+    <li>Call log or phone-state access</li>
+    <li>Contact list access</li>
+    <li>Accessibility-service access</li>
+    <li>Device-admin privileges</li>
+  </ul>
+
+  <p>
+    A permission being present does not automatically mean an app is malicious — some
+    platforms request broad permissions for legitimate anti-fraud or support purposes. But
+    a permission with no clear relationship to gameplay is worth pausing on and, if
+    unclear, avoiding.
+  </p>
+
+  <h2>Steps</h2>
+  <ol>
+    <li>Read the full permission list shown before installation completes.</li>
+    <li>
+      For each permission that seems unrelated to gameplay, check whether the platform's
+      privacy policy explains why it is needed.
+    </li>
+    <li>
+      If a permission is unexplained and unrelated to core functionality, treat it as an
+      unresolved risk factor in your decision.
+    </li>
+  </ol>
+
+  <ReviewMeta
+    verificationScope="General Android permission-review guidance, applicable to any APK file."
+  />
+
+  <InternalLinks
+    links={[
+      { label: "Win Rummy APK", href: "/win-rummy-apk/" },
+      { label: "Win Rummy Safety", href: "/win-rummy-safety/" },
+      {
+        label: "How to Check Package ID",
+        href: "/app-verification/how-to-check-package-id/",
+      },
+    ]}
+  />
+</ContentLayout>

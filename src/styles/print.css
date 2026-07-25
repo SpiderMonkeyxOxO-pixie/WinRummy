@@ -1,0 +1,20 @@
+@media print {
+  .site-header,
+  .site-footer,
+  .disclosure-bar,
+  .apk-download-button,
+  .hero__actions,
+  .skip-link {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.75em;
+  }
+}

@@ -1,0 +1,38 @@
+---
+import LegalLayout from "@layouts/LegalLayout.astro";
+import SocialLinks from "@components/SocialLinks.astro";
+
+const CONTACT_EMAIL = "contact@winrummyindia.com";
+---
+
+<LegalLayout
+  title="Contact WinRummyIndia.com: Corrections & Feedback"
+  description="How to contact WinRummyIndia.com with corrections, questions or feedback about the app and platform information published here."
+  canonicalPath="/contact/"
+  heading="Contact"
+  lastUpdated="2026-07-25"
+>
+  <p>
+    This site has no backend, database or contact-form processor, so the fastest way to
+    reach us is email.
+  </p>
+
+  <h2>Email</h2>
+  <p>
+    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+  </p>
+
+  <h2>What to include</h2>
+  <ul>
+    <li>The page URL you are writing about, if applicable</li>
+    <li>A clear description of your question, correction or feedback</li>
+    <li>A source we can check, if you are reporting a factual correction</li>
+  </ul>
+
+  <SocialLinks headingLevel="h2" headingId="contact-social-title" />
+
+  <p class="callout callout--info">
+    Pre-launch note: replace the placeholder email address above with a real, monitored
+    inbox before this site goes live.
+  </p>
+</LegalLayout>

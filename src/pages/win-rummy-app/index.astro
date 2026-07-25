@@ -1,0 +1,96 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import AppFacts from "@components/AppFacts.astro";
+import ApkDownloadBox from "@components/ApkDownloadBox.astro";
+import FaqList from "@components/FaqList.astro";
+import ReviewMeta from "@components/ReviewMeta.astro";
+import InternalLinks from "@components/InternalLinks.astro";
+import { APP_FACTS } from "@data/appFacts";
+import type { Faq } from "@app-types/content";
+
+const faqs: readonly Faq[] = [
+  {
+    question: "What is the Win Rummy app?",
+    answer:
+      "Win Rummy markets itself as a rummy and card-games app for Indian users, distributed as an APK rather than through the Google Play Store, based on the platform's own pages.",
+  },
+  {
+    question: "Is there an official Win Rummy Android app on the Play Store?",
+    answer:
+      "At the time of this review we did not find one. If this changes, we will update this page and note the date of the change.",
+  },
+  {
+    question: "How is Win Rummy different from winrummy.com?",
+    answer:
+      "WinRummyIndia.com is an independent information site and is not affiliated with, does not copy, and does not represent any specific third-party domain. We review publicly available information only.",
+  },
+];
+---
+
+<BaseLayout
+  title="Win Rummy App: Features, Access & App Information"
+  description="Independent information on the Win Rummy app for India, including how it is accessed, what it claims to offer, and what remains unverified."
+  canonicalPath="/win-rummy-app/"
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: "Home", path: "/" },
+        { label: "Win Rummy App", path: "/win-rummy-app/" },
+      ]}
+    />
+
+    <h1>Win Rummy App Information</h1>
+
+    <section aria-labelledby="apk-download-title">
+      <ApkDownloadBox compact />
+    </section>
+
+    <section aria-labelledby="app-overview-heading">
+      <h2 id="app-overview-heading">Overview</h2>
+      <p>
+        <strong>Platform claim:</strong> The Win Rummy app positions itself as a mobile card-games
+        platform for Indian users, offering rummy and other listed games through a direct APK
+        install.
+      </p>
+      <p>
+        <strong>Independently observed fact:</strong> The reviewed source page is not a Google
+        Play Store listing; it distributes an APK file directly.
+      </p>
+    </section>
+
+    <section aria-labelledby="app-facts-heading">
+      <AppFacts facts={APP_FACTS} />
+    </section>
+
+    <section aria-labelledby="access-heading">
+      <h2 id="access-heading">How the app is accessed</h2>
+      <p>
+        Because the app is distributed outside the Play Store, installation requires
+        allowing APK installs from an external source on your device, and carrying out the
+        manual checks described on our <a href="/win-rummy-safety/">safety page</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <FaqList faqs={faqs} />
+    </section>
+
+    <section aria-labelledby="review-meta-heading">
+      <ReviewMeta
+        verificationScope="Publicly available app marketing pages and stated features. No account was created and no in-app purchase or payment flow was reviewed."
+      />
+    </section>
+
+    <section aria-labelledby="internal-links-heading">
+      <InternalLinks
+        links={[
+          { label: "Win Rummy APK", href: "/win-rummy-apk/" },
+          { label: "Win Rummy Safety", href: "/win-rummy-safety/" },
+          { label: "Win Rummy Legal in India", href: "/win-rummy-legal-india/" },
+        ]}
+      />
+    </section>
+  </div>
+</BaseLayout>

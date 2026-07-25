@@ -1,0 +1,8 @@
+/* TEAM */
+Site: WinRummyIndia.com editorial team
+Location: India
+
+/* SITE */
+Standards: HTML5, CSS3
+Components: Astro, TypeScript
+Software: Astro static site generator

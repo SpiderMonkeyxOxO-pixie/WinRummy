@@ -1,0 +1,131 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import IdentityTable from "@components/IdentityTable.astro";
+import PlatformAccessNotice from "@components/PlatformAccessNotice.astro";
+import SafetyChecklist from "@components/SafetyChecklist.astro";
+import ReviewMeta from "@components/ReviewMeta.astro";
+import InternalLinks from "@components/InternalLinks.astro";
+import { PLATFORMS } from "@data/platforms";
+import { getPlatformImage } from "@lib/platformImages";
+import { getPlatformCopy } from "@lib/platformCopy";
+import { UNKNOWN_VALUE } from "@app-types/content";
+
+export function getStaticPaths() {
+  return PLATFORMS.map((platform) => ({
+    params: { platform: platform.slug },
+    props: { platform },
+  }));
+}
+
+const { platform } = Astro.props;
+const canonicalPath = `/${platform.slug}/` as const;
+const image = getPlatformImage(platform.logoFile);
+const copy = getPlatformCopy(platform.name, platform.category);
+
+const identityRows = [
+  { label: "Publisher", value: `${platform.name} (not independently verified)` },
+  { label: "Package ID", value: UNKNOWN_VALUE },
+  { label: "Version", value: "1.0.0 (not independently verified)" },
+  { label: "File size", value: "35–53 MB (not independently verified)" },
+  {
+    label: "Android requirement",
+    value: "2 GB RAM and 16 GB storage (not independently verified)",
+  },
+  { label: "Source domain", value: `${platform.sourceDomain} (not independently verified)` },
+];
+---
+
+<BaseLayout title={copy.title} description={copy.description} canonicalPath={canonicalPath}>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: "Home", path: "/" },
+        { label: "Win Rummy Games", path: "/win-rummy-games/" },
+        { label: platform.name, path: canonicalPath },
+      ]}
+    />
+
+    <div class="platform-hero">
+      <Image src={image} alt="" width={88} height={88} />
+      <div>
+        <p class="eyebrow">{platform.category}</p>
+        <h1>{platform.name}</h1>
+      </div>
+    </div>
+
+    <section aria-labelledby="platform-overview-heading">
+      <h2 id="platform-overview-heading">About this listing</h2>
+      <p>
+        <strong>Unresolved information:</strong>
+        {copy.intro}
+      </p>
+    </section>
+
+    <section aria-labelledby="platform-category-heading">
+      <h2 id="platform-category-heading">What is a {platform.category} app?</h2>
+      <p>{copy.whatIsIt}</p>
+    </section>
+
+    <section aria-labelledby="platform-access-title">
+      <PlatformAccessNotice sourceDomain={platform.sourceDomain} url={platform.url} />
+    </section>
+
+    <section aria-labelledby="identity-table-heading">
+      <IdentityTable
+        rows={identityRows}
+        headingLevel="h2"
+        heading={`${platform.name} identity facts`}
+      />
+    </section>
+
+    <section aria-labelledby="platform-safety-heading">
+      <h2 id="platform-safety-heading">Before you consider this platform</h2>
+      <p>
+        Run through our <a href="/win-rummy-safety/">safety checklist</a> and
+        <a href="/app-verification/">app verification guides</a> before installing any
+        real-money gaming app. Legality of real-money gaming varies by Indian state and can
+        change; see our <a href="/win-rummy-legal-india/">India legal information page</a> for
+        general context. We do not guarantee the safety, legality or fairness of any platform
+        listed on this site.
+      </p>
+    </section>
+
+    <SafetyChecklist headingLevel="h2" />
+
+    <section aria-labelledby="review-meta-heading">
+      <ReviewMeta
+        verificationScope={`Name and category only, as referenced in promotional material for ${platform.name}. No account was created, no deposit was made, and the app was not installed as part of this review.`}
+      />
+    </section>
+
+    <section aria-labelledby="internal-links-heading">
+      <InternalLinks
+        links={[
+          { label: "Win Rummy Games", href: "/win-rummy-games/" },
+          { label: "Win Rummy Safety", href: "/win-rummy-safety/" },
+          { label: "App Verification Guides", href: "/app-verification/" },
+        ]}
+      />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .platform-hero {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-block: 1.5rem;
+  }
+
+  .platform-hero img {
+    border-radius: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .platform-hero h1 {
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import FaqList from "@components/FaqList.astro";
+import ReviewMeta from "@components/ReviewMeta.astro";
+import SourceList from "@components/SourceList.astro";
+import InternalLinks from "@components/InternalLinks.astro";
+import { SITE_SOURCES } from "@data/sources";
+import type { Faq } from "@app-types/content";
+
+const faqs: readonly Faq[] = [
+  {
+    question: "Is Win Rummy legal in India?",
+    answer:
+      "Online rummy is generally treated as a game of skill under Indian law in most states, which affects how real-money card games are regulated. Rules vary by state and can change, and this is not legal advice specific to any platform.",
+  },
+  {
+    question: "Which Indian states restrict online rummy or real-money games?",
+    answer:
+      "Several states have introduced or debated restrictions on real-money online games at different times. Because this changes, we link to public government sources rather than maintaining a claimed real-time list here.",
+  },
+  {
+    question: "Does 'game of skill' status guarantee a platform is legal to use?",
+    answer:
+      "No. Skill-game status is one legal factor among several, and platform-specific compliance, your state of residence and current rules all matter. We do not make absolute legal guarantees.",
+  },
+];
+---
+
+<BaseLayout
+  title="Is Win Rummy Legal in India? Regulatory Information"
+  description="A neutral overview of India's online gaming regulatory landscape as it relates to real-money rummy platforms, with links to public sources."
+  canonicalPath="/win-rummy-legal-india/"
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: "Home", path: "/" },
+        { label: "Win Rummy Legal in India", path: "/win-rummy-legal-india/" },
+      ]}
+    />
+
+    <h1>Is Win Rummy Legal in India?</h1>
+
+    <section aria-labelledby="legal-overview-heading">
+      <h2 id="legal-overview-heading">Regulatory overview</h2>
+      <p>
+        Online rummy has generally been treated as a game of skill by Indian courts, which
+        distinguishes it from games of chance under most state gambling laws. However,
+        individual states retain authority to regulate or restrict online real-money
+        games, and the legal landscape continues to evolve.
+      </p>
+      <p>
+        <strong>We do not provide legal advice</strong> and make no guarantee about the legality
+        of using any specific platform in your state. Consult a qualified legal professional
+        for advice specific to your situation.
+      </p>
+    </section>
+
+    <section aria-labelledby="what-varies-heading">
+      <h2 id="what-varies-heading">What varies by state</h2>
+      <ul>
+        <li>Whether real-money online games are restricted or permitted</li>
+        <li>Licensing or registration requirements for operators</li>
+        <li>Age and identity verification requirements</li>
+        <li>Taxation treatment of winnings</li>
+      </ul>
+      <p>
+        For a broader comparison, see our
+        <a href="/india-online-gaming/online-gaming-rules-india/"
+          >online gaming rules in India</a
+        >
+        page and our
+        <a href="/india-online-gaming/online-money-game-vs-social-game/">
+          money game vs. social game
+        </a> explainer.
+      </p>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <FaqList faqs={faqs} />
+    </section>
+
+    <section aria-labelledby="source-list-heading">
+      <SourceList sources={SITE_SOURCES} />
+    </section>
+
+    <section aria-labelledby="review-meta-heading">
+      <ReviewMeta
+        verificationScope="Publicly available government and regulatory information. This is general information, not legal advice."
+      />
+    </section>
+
+    <section aria-labelledby="internal-links-heading">
+      <InternalLinks
+        links={[
+          { label: "Win Rummy App", href: "/win-rummy-app/" },
+          { label: "Win Rummy Safety", href: "/win-rummy-safety/" },
+          {
+            label: "Responsible Online Gaming Information",
+            href: "/india-online-gaming/responsible-online-gaming-information/",
+          },
+        ]}
+      />
+    </section>
+  </div>
+</BaseLayout>

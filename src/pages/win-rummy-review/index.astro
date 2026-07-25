@@ -1,0 +1,94 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import FaqList from "@components/FaqList.astro";
+import ReviewMeta from "@components/ReviewMeta.astro";
+import InternalLinks from "@components/InternalLinks.astro";
+import type { Faq } from "@app-types/content";
+
+const faqs: readonly Faq[] = [
+  {
+    question: "Does this page rate or score Win Rummy?",
+    answer:
+      "No. We do not publish star ratings, review scores or aggregate ratings, because we have not run a controlled, independently verifiable review process. This page separates claims from confirmed facts instead.",
+  },
+  {
+    question: "Is this review based on user reviews or download counts?",
+    answer:
+      "No. We do not publish user counts, download totals or review counts we cannot verify. Those figures are frequently inflated or fabricated across the APK information space.",
+  },
+];
+---
+
+<BaseLayout
+  title="Win Rummy Review: What We Could Verify"
+  description="A neutral review of publicly available Win Rummy information, separating platform claims from independently confirmed facts."
+  canonicalPath="/win-rummy-review/"
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: "Home", path: "/" },
+        { label: "Win Rummy Review", path: "/win-rummy-review/" },
+      ]}
+    />
+
+    <h1>Win Rummy Review</h1>
+
+    <section aria-labelledby="approach-heading">
+      <h2 id="approach-heading">Our review approach</h2>
+      <p>
+        This is not a scored or star-rated review. We looked at what the platform's own
+        pages claim, what we could independently observe, and what remains unresolved. We
+        do not publish fake ratings, review counts or download totals.
+      </p>
+    </section>
+
+    <section aria-labelledby="what-we-found-heading">
+      <h2 id="what-we-found-heading">What we found</h2>
+      <p>
+        <strong>Platform claim:</strong> The platform describes itself as an India-focused rummy
+        and card-games destination distributed via APK.
+      </p>
+      <p>
+        <strong>Independently observed fact:</strong> The reviewed pages distribute the app
+        outside the Google Play Store and list several game categories. Page metadata identifies
+        the publisher as WinRummy, at version 1.0.0.
+      </p>
+      <p>
+        <strong>Unresolved information:</strong> Package signing and internal payment or
+        withdrawal mechanics were not independently verifiable from public information alone.
+      </p>
+    </section>
+
+    <section aria-labelledby="not-included-heading">
+      <h2 id="not-included-heading">What this review does not include</h2>
+      <ul>
+        <li>No star rating or numeric score</li>
+        <li>No user review counts</li>
+        <li>No download totals</li>
+        <li>No guarantee of safety, legality, withdrawals or earnings</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <FaqList faqs={faqs} />
+    </section>
+
+    <section aria-labelledby="review-meta-heading">
+      <ReviewMeta
+        verificationScope="Publicly available marketing and information pages only. No account, deposit or withdrawal activity was tested."
+      />
+    </section>
+
+    <section aria-labelledby="internal-links-heading">
+      <InternalLinks
+        links={[
+          { label: "Win Rummy App", href: "/win-rummy-app/" },
+          { label: "Win Rummy Safety", href: "/win-rummy-safety/" },
+          { label: "Win Rummy APK", href: "/win-rummy-apk/" },
+        ]}
+      />
+    </section>
+  </div>
+</BaseLayout>

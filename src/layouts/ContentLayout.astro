@@ -1,0 +1,68 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import { buildArticleSchema, serializeJsonLd } from "@lib/jsonLd";
+import type { SeoProps, BreadcrumbItem } from "@app-types/seo";
+
+interface Props extends SeoProps {
+  breadcrumbs: readonly BreadcrumbItem[];
+  publishedAt?: string;
+  updatedAt?: string;
+  authorName?: string;
+}
+
+const {
+  breadcrumbs,
+  publishedAt,
+  updatedAt,
+  authorName = "WinRummyIndia.com editorial team",
+  ...seoProps
+} = Astro.props;
+
+const articleSchema =
+  publishedAt && updatedAt
+    ? buildArticleSchema({
+        headline: seoProps.title,
+        description: seoProps.description,
+        canonicalPath: seoProps.canonicalPath,
+        datePublished: publishedAt,
+        dateModified: updatedAt,
+        authorName,
+      })
+    : null;
+---
+
+<BaseLayout {...seoProps}>
+  <div class="container content-layout">
+    <Breadcrumbs items={breadcrumbs} />
+    <div class="content-layout__body">
+      <slot />
+    </div>
+  </div>
+</BaseLayout>
+
+{
+  articleSchema && (
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={serializeJsonLd(articleSchema)}
+    />
+  )
+}
+
+<style>
+  .content-layout__body {
+    max-width: var(--reading-width);
+  }
+
+  .content-layout__body :global(h1) {
+    font-size: 1.875rem;
+  }
+
+  @media (min-width: 62rem) {
+    .content-layout__body :global(h1) {
+      font-size: 2.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,84 @@
+---
+import { SITE_CONFIG } from "@config/site";
+import { getNavByGroup } from "@config/navigation";
+import SocialLinks from "@components/SocialLinks.astro";
+
+const footerNav = getNavByGroup("footer");
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__disclosure">{SITE_CONFIG.disclosure}</p>
+
+    <nav aria-label="Footer">
+      <ul class="site-footer__nav">
+        {
+          footerNav.map((item) => (
+            <li>
+              <a href={item.path}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <SocialLinks compact headingId="footer-social-title" />
+
+    <p class="site-footer__copy">
+      © {year}
+      {SITE_CONFIG.name}. Independent information resource. All product names, logos and
+      brands referenced belong to their respective owners.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    margin-top: 3rem;
+  }
+
+  .site-footer__inner {
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding: 2rem 1.125rem 2.5rem;
+  }
+
+  .site-footer__disclosure {
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0 0 1.25rem;
+  }
+
+  .site-footer__nav {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+  }
+
+  .site-footer__nav a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 0.9375rem;
+  }
+
+  .site-footer__nav a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .site-footer__copy {
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+    margin: 0;
+  }
+
+  :global(.site-footer .social-links--compact) {
+    margin-bottom: 1.5rem;
+  }
+</style>

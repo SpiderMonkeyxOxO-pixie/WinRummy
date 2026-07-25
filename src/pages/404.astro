@@ -1,0 +1,38 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Page Not Found | Win Rummy India"
+  description="The page you are looking for could not be found on WinRummyIndia.com."
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <div class="container not-found">
+    <h1>Page not found</h1>
+    <p>
+      The page you were looking for does not exist or may have moved. Try one of the links
+      below, or head back to the homepage.
+    </p>
+    <ul>
+      <li><a href="/">Homepage</a></li>
+      <li><a href="/win-rummy-app/">Win Rummy App Information</a></li>
+      <li><a href="/win-rummy-apk/">Win Rummy APK</a></li>
+      <li><a href="/win-rummy-safety/">Win Rummy Safety</a></li>
+      <li><a href="/contact/">Contact us</a></li>
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: 3rem 4rem;
+    max-width: var(--reading-width);
+  }
+
+  .not-found ul {
+    display: grid;
+    gap: 0.625rem;
+    padding-left: 1.25rem;
+  }
+</style>

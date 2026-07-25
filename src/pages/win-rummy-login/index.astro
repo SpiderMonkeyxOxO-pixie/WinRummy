@@ -1,0 +1,90 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import FaqList from "@components/FaqList.astro";
+import ReviewMeta from "@components/ReviewMeta.astro";
+import InternalLinks from "@components/InternalLinks.astro";
+import type { Faq } from "@app-types/content";
+
+const faqs: readonly Faq[] = [
+  {
+    question: "Does WinRummyIndia.com provide a login page for Win Rummy?",
+    answer:
+      "No. We do not host, operate or embed any login form. This page explains how login access works based on the platform's own app, and how to verify you are using a genuine sign-in screen.",
+  },
+  {
+    question: "How do I know I am on the genuine Win Rummy login screen?",
+    answer:
+      "Check the domain shown on our official-website identification page, confirm it matches the source you originally installed the app from, and avoid entering credentials on any page reached through an unsolicited link or ad.",
+  },
+  {
+    question: "What if I forgot my Win Rummy login details?",
+    answer:
+      "Account recovery is handled entirely by the platform itself. We do not have access to account systems and cannot recover credentials on your behalf.",
+  },
+];
+---
+
+<BaseLayout
+  title="Win Rummy Login: Access Information & Safety Notes"
+  description="Independent information about Win Rummy account login access, sign-in safety checks, and how to avoid fake or phishing login pages."
+  canonicalPath="/win-rummy-login/"
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: "Home", path: "/" },
+        { label: "Win Rummy Login", path: "/win-rummy-login/" },
+      ]}
+    />
+
+    <h1>Win Rummy Login Information</h1>
+
+    <section aria-labelledby="login-overview-heading">
+      <h2 id="login-overview-heading">How login access works</h2>
+      <p>
+        <strong>Platform claim:</strong> Account sign-in happens inside the Win Rummy app itself
+        after installation, typically through a phone number or account credential flow described
+        on the platform's own pages.
+      </p>
+      <p>
+        <strong>Unresolved information:</strong> We do not operate, embed or have access to
+        any Win Rummy login system, and cannot confirm the exact current sign-in flow beyond
+        what the platform publicly describes.
+      </p>
+    </section>
+
+    <section aria-labelledby="login-safety-heading">
+      <h2 id="login-safety-heading">Login safety notes</h2>
+      <ul>
+        <li>Only sign in through the app you installed from a source you verified.</li>
+        <li>Never enter credentials on a page reached through an unsolicited link.</li>
+        <li>
+          Confirm the domain against our
+          <a href="/win-rummy-official-website/">official website identification page</a>.
+        </li>
+        <li>Treat requests for extra personal data at login as a reason to pause.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <FaqList faqs={faqs} />
+    </section>
+
+    <section aria-labelledby="review-meta-heading">
+      <ReviewMeta
+        verificationScope="Publicly described login flow only. No login attempt, account creation or credential submission was performed."
+      />
+    </section>
+
+    <section aria-labelledby="internal-links-heading">
+      <InternalLinks
+        links={[
+          { label: "Win Rummy Official Website", href: "/win-rummy-official-website/" },
+          { label: "Win Rummy Safety", href: "/win-rummy-safety/" },
+          { label: "Win Rummy App", href: "/win-rummy-app/" },
+        ]}
+      />
+    </section>
+  </div>
+</BaseLayout>

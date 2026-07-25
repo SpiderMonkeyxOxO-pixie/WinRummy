@@ -1,0 +1,6 @@
+dist/
+.astro/
+node_modules/
+test-results/
+playwright-report/
+winrummyindia_astro_typescript_claude_command.md

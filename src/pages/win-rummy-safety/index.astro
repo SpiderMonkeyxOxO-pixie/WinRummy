@@ -1,0 +1,96 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import SafetyChecklist from "@components/SafetyChecklist.astro";
+import FaqList from "@components/FaqList.astro";
+import ReviewMeta from "@components/ReviewMeta.astro";
+import InternalLinks from "@components/InternalLinks.astro";
+import type { Faq } from "@app-types/content";
+
+const faqs: readonly Faq[] = [
+  {
+    question: "Is Win Rummy safe to use?",
+    answer:
+      "We cannot guarantee the safety of any third-party app or platform. This page lists practical checks so you can make your own informed decision before installing or using it.",
+  },
+  {
+    question: "Is the Win Rummy APK free of malware?",
+    answer:
+      "We have not run a malware scan and do not publish fake virus-scan results or security badges. Use a reputable, up-to-date mobile security tool of your own choosing before installing any APK from outside the Play Store.",
+  },
+  {
+    question: "What personal data does Win Rummy collect?",
+    answer:
+      "Data collection is governed by the platform's own privacy policy. Read it in full before installing, and treat a missing or unclear privacy policy as a risk signal.",
+  },
+];
+---
+
+<BaseLayout
+  title="Is Win Rummy Safe? Safety & Verification Checklist"
+  description="Practical safety checks for Win Rummy, covering APK verification, permissions, privacy and how to evaluate the platform before use."
+  canonicalPath="/win-rummy-safety/"
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: "Home", path: "/" },
+        { label: "Win Rummy Safety", path: "/win-rummy-safety/" },
+      ]}
+    />
+
+    <h1>Is Win Rummy Safe?</h1>
+
+    <section aria-labelledby="safety-intro-heading">
+      <h2 id="safety-intro-heading">No guarantees, practical checks</h2>
+      <p>
+        We do not and cannot guarantee that Win Rummy — or any third-party app — is
+        completely safe, legal or free of risk. What we can offer is a practical checklist
+        so you can evaluate the platform yourself before installing or depositing any
+        money.
+      </p>
+    </section>
+
+    <section aria-labelledby="checklist-heading">
+      <SafetyChecklist headingLevel="h2" />
+    </section>
+
+    <section aria-labelledby="privacy-permissions-heading">
+      <h2 id="privacy-permissions-heading">Privacy and permissions</h2>
+      <p>
+        Read the app's privacy policy before installing, and pay close attention to
+        requested permissions during setup. Permissions unrelated to a card-game app —
+        such as SMS, call logs or contact access — deserve extra scrutiny.
+      </p>
+    </section>
+
+    <section aria-labelledby="financial-caution-heading">
+      <h2 id="financial-caution-heading">Financial caution</h2>
+      <p>
+        We do not guarantee withdrawals, earnings or rewards on this or any platform. Only
+        deposit amounts you are prepared to lose, and review the platform's own terms for
+        withdrawal timelines and conditions before playing.
+      </p>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <FaqList faqs={faqs} />
+    </section>
+
+    <section aria-labelledby="review-meta-heading">
+      <ReviewMeta
+        verificationScope="General safety practices and publicly available platform information. No malware scan, penetration test or financial transaction was performed."
+      />
+    </section>
+
+    <section aria-labelledby="internal-links-heading">
+      <InternalLinks
+        links={[
+          { label: "Win Rummy App", href: "/win-rummy-app/" },
+          { label: "Win Rummy Legal in India", href: "/win-rummy-legal-india/" },
+          { label: "App Verification Hub", href: "/app-verification/" },
+        ]}
+      />
+    </section>
+  </div>
+</BaseLayout>

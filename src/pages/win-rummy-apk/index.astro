@@ -1,0 +1,203 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import ApkDownloadBox from "@components/ApkDownloadBox.astro";
+import IdentityTable from "@components/IdentityTable.astro";
+import SafetyChecklist from "@components/SafetyChecklist.astro";
+import FaqList from "@components/FaqList.astro";
+import ReviewMeta from "@components/ReviewMeta.astro";
+import SourceList from "@components/SourceList.astro";
+import InternalLinks from "@components/InternalLinks.astro";
+import { UNKNOWN_VALUE } from "@app-types/content";
+import { SITE_SOURCES } from "@data/sources";
+import type { Faq } from "@app-types/content";
+
+const identityRows = [
+  { label: "Package ID", value: UNKNOWN_VALUE },
+  { label: "Publisher", value: "WinRummy" },
+  { label: "Version", value: "1.0.0" },
+  { label: "File size", value: "35–53 MB" },
+  { label: "Android requirement", value: "3 GB RAM, 32 GB storage" },
+  { label: "Source domain", value: "winrummyindia.com" },
+];
+
+const faqs: readonly Faq[] = [
+  {
+    question: "Is the Win Rummy APK available on the Google Play Store?",
+    answer:
+      "At the time of this review, the reviewed source distributes the APK directly rather than through the Google Play Store. This is a platform claim and can change without notice.",
+  },
+  {
+    question: "How do I check the APK's package ID before installing?",
+    answer:
+      "Follow the steps on our how-to-check-package-id guide to inspect the package identifier using free Android tools before you install anything.",
+  },
+  {
+    question: "What permissions does the Win Rummy APK request?",
+    answer:
+      "We list the general permission categories worth reviewing on our how-to-review-apk-permissions guide. We do not publish a permission manifest we have not independently verified.",
+  },
+  {
+    question: "Is this APK download link official?",
+    answer:
+      "We cannot confirm official status without direct evidence from the platform's own verified channels. Treat the verification status shown on this page as the current, honest answer.",
+  },
+];
+---
+
+<BaseLayout
+  title="Win Rummy APK: Version, Publisher & Download Information"
+  description="Check Win Rummy APK details including version, package ID, publisher, file source, Android requirements, permissions and external download information."
+  canonicalPath="/win-rummy-apk/"
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: "Home", path: "/" },
+        { label: "Win Rummy APK", path: "/win-rummy-apk/" },
+      ]}
+    />
+
+    <h1>Win Rummy APK Information for Android Users</h1>
+
+    <section aria-labelledby="apk-download-title">
+      <ApkDownloadBox />
+    </section>
+
+    <section aria-labelledby="apk-intro-heading">
+      <h2 id="apk-intro-heading">Introduction</h2>
+      <p>
+        This page covers what we could verify about the Win Rummy APK: version and file
+        details, package identity, publisher information, Android requirements,
+        permissions and source-domain checks. Facts we could not independently confirm are
+        marked clearly rather than guessed.
+      </p>
+    </section>
+
+    <section aria-labelledby="identity-table-heading">
+      <IdentityTable rows={identityRows} headingLevel="h2" heading="App identity facts" />
+    </section>
+
+    <section aria-labelledby="package-id-heading">
+      <h2 id="package-id-heading">Package ID</h2>
+      <p>
+        <strong>Unresolved information:</strong> A confirmed package identifier for the Win
+        Rummy APK could not be independently verified at the time of this review. Use our <a
+          href="/app-verification/how-to-check-package-id/">package ID check guide</a
+        >
+        to inspect the file yourself before installing.
+      </p>
+    </section>
+
+    <section aria-labelledby="publisher-heading">
+      <h2 id="publisher-heading">Publisher</h2>
+      <p>
+        <strong>Independently observed fact:</strong> Page metadata identifies the publisher as
+        WinRummy. This confirms the name shown in the app's own listing information; it does not
+        confirm a registered business entity behind that name. See our
+        <a href="/app-verification/how-to-check-app-publisher/">publisher-check guide</a>
+        if you want to verify this yourself.
+      </p>
+    </section>
+
+    <section aria-labelledby="version-heading">
+      <h2 id="version-heading">Version and file details</h2>
+      <p>
+        <strong>Independently observed fact:</strong> Page metadata lists the current version as
+        1.0.0 and a file size of 35–53 MB. Version numbers and file size are set by the platform
+        and can change between releases, so treat this as a point-in-time check rather than a
+        permanent value.
+      </p>
+    </section>
+
+    <section aria-labelledby="android-req-heading">
+      <h2 id="android-req-heading">Android requirements</h2>
+      <p>
+        <strong>Independently observed fact:</strong> Page metadata lists a minimum device
+        requirement of 3 GB RAM and 32 GB of storage. Requirements can change between releases,
+        so confirm the figure shown on the download page itself before installing.
+      </p>
+    </section>
+
+    <section aria-labelledby="permissions-heading">
+      <h2 id="permissions-heading">Permissions</h2>
+      <p>
+        Review every permission the APK requests during installation. Permissions with no
+        clear relationship to a card-game app — such as SMS, call-log or contact access —
+        are a reason to pause and investigate further. See our
+        <a href="/app-verification/how-to-review-apk-permissions/"
+          >permissions review guide</a
+        >.
+      </p>
+    </section>
+
+    <section aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">Privacy-policy availability</h2>
+      <p>
+        A legitimate app should publish an accessible, working privacy policy. Treat a
+        missing, broken or vague privacy policy as a risk signal rather than a minor
+        inconvenience.
+      </p>
+    </section>
+
+    <section aria-labelledby="source-domain-heading">
+      <h2 id="source-domain-heading">Source-domain verification</h2>
+      <p>
+        <strong>Independently observed fact:</strong> Page metadata names winrummyindia.com as
+        the source domain. Still confirm the download domain matches what the platform itself
+        names as its official source, and check the spelling character by character before
+        installing. See our
+        <a href="/app-verification/how-to-identify-fake-download-links/"
+          >fake download link guide</a
+        >.
+      </p>
+    </section>
+
+    <section aria-labelledby="install-safety-heading">
+      <SafetyChecklist headingLevel="h2" />
+    </section>
+
+    <section aria-labelledby="apk-download-title-compact">
+      <h2 id="apk-download-title-compact" class="visually-hidden">APK source (repeat)</h2>
+      <ApkDownloadBox headingLevel="h3" compact headingId="apk-download-title-repeat" />
+    </section>
+
+    <section aria-labelledby="version-history-heading">
+      <h2 id="version-history-heading">Version history</h2>
+      <p>
+        We have not yet independently logged a verified version history for this APK. This
+        section will be updated with dated entries once version changes are confirmed. See <a
+          href="/updates/">Updates</a
+        > for the latest dated notes.
+      </p>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <FaqList faqs={faqs} />
+    </section>
+
+    <section aria-labelledby="source-list-heading">
+      <SourceList sources={SITE_SOURCES} />
+    </section>
+
+    <section aria-labelledby="review-meta-heading">
+      <ReviewMeta
+        verificationScope="External APK source page, stated file details and publicly available permission categories. No file was installed or executed as part of this review."
+      />
+    </section>
+
+    <section aria-labelledby="internal-links-heading">
+      <InternalLinks
+        links={[
+          { label: "Win Rummy App Information", href: "/win-rummy-app/" },
+          { label: "Win Rummy Download", href: "/win-rummy-download/" },
+          {
+            label: "How to Check Package ID",
+            href: "/app-verification/how-to-check-package-id/",
+          },
+          { label: "Win Rummy Safety", href: "/win-rummy-safety/" },
+        ]}
+      />
+    </section>
+  </div>
+</BaseLayout>

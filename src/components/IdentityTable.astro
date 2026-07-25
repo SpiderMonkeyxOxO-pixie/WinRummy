@@ -1,0 +1,102 @@
+---
+interface IdentityRow {
+  readonly label: string;
+  readonly value: string;
+}
+
+interface Props {
+  rows: readonly IdentityRow[];
+  headingLevel?: "h2" | "h3";
+  heading?: string;
+}
+
+const { rows, headingLevel: Heading = "h2", heading = "Identity checks" } = Astro.props;
+---
+
+<section class="identity-table" aria-labelledby="identity-table-heading">
+  <Heading id="identity-table-heading">{heading}</Heading>
+
+  <div class="identity-table__scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Field</th>
+          <th scope="col">Reviewed value</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row) => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              <td>{row.value}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .identity-table__scroll {
+    overflow-x: auto;
+    margin-top: 1rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 22rem;
+  }
+
+  caption {
+    text-align: left;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 0.625rem 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.9375rem;
+  }
+
+  thead th {
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--color-text-muted);
+  }
+
+  tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 30rem) {
+    thead {
+      display: none;
+    }
+
+    table,
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+      width: 100%;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--color-border);
+      padding: 0.5rem 0;
+    }
+
+    tbody th,
+    tbody td {
+      border-bottom: none;
+      padding: 0.25rem 0;
+    }
+  }
+</style>

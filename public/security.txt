@@ -1,0 +1,8 @@
+Contact: mailto:security@winrummyindia.com
+Preferred-Languages: en
+Canonical: https://winrummyindia.com/security.txt
+
+# This is a static informational website with no user accounts, database
+# or backend. Report vulnerabilities in this website's own code or
+# infrastructure to the contact above. We do not control and cannot
+# accept reports about third-party APK sources linked from this site.

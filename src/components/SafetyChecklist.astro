@@ -1,0 +1,97 @@
+---
+import type { SafetyCheck } from "@app-types/content";
+
+interface Props {
+  headingLevel?: "h2" | "h3";
+}
+
+const { headingLevel: Heading = "h2" } = Astro.props;
+
+const CHECKS: readonly SafetyCheck[] = [
+  {
+    title: "Check the package ID",
+    description:
+      "Before installing, inspect the APK's package identifier and compare it against what the platform itself publishes. A mismatched or generic package ID is a warning sign.",
+  },
+  {
+    title: "Check the publisher identity",
+    description:
+      "Look for a named publisher or developer entity rather than an anonymous or unrelated account. See our publisher-check guide for the exact steps.",
+  },
+  {
+    title: "Review requested permissions",
+    description:
+      "Open the permission list before installing. Be cautious of permissions that have no clear relationship to a card-game app, such as SMS or call-log access.",
+  },
+  {
+    title: "Confirm the source domain",
+    description:
+      "Download only from the domain the platform itself names as its official source, and re-check the domain spelling carefully before downloading.",
+  },
+  {
+    title: "Look for a working privacy policy",
+    description:
+      "A legitimate app should publish a privacy policy that explains what data is collected and how it is used. Treat a missing or broken privacy policy as a risk signal.",
+  },
+];
+---
+
+<section class="safety-checklist" aria-labelledby="safety-checklist-heading">
+  <Heading id="safety-checklist-heading">Safety checks before you install</Heading>
+
+  <ol>
+    {
+      CHECKS.map((check) => (
+        <li>
+          <h3>{check.title}</h3>
+          <p>{check.description}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .safety-checklist ol {
+    list-style: none;
+    counter-reset: safety-checklist;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .safety-checklist li {
+    counter-increment: safety-checklist;
+    position: relative;
+    padding-left: 2.5rem;
+    padding-block: 0.25rem;
+  }
+
+  .safety-checklist li::before {
+    content: counter(safety-checklist);
+    position: absolute;
+    left: 0;
+    top: 0.125rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-info-bg);
+    color: var(--color-primary);
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.875rem;
+  }
+
+  .safety-checklist h3 {
+    font-size: 1.0625rem;
+    margin: 0 0 0.25rem;
+  }
+
+  .safety-checklist p {
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+</style>

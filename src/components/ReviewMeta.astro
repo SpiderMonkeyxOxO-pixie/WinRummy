@@ -1,0 +1,75 @@
+---
+import { formatDisplayDate } from "@lib/dates";
+import { SITE_CONFIG } from "@config/site";
+
+interface Props {
+  writtenBy?: string;
+  reviewedBy?: string;
+  lastReviewed?: string;
+  verificationScope: string;
+}
+
+const {
+  writtenBy = "WinRummyIndia.com editorial team",
+  reviewedBy = "WinRummyIndia.com editorial team",
+  lastReviewed = SITE_CONFIG.lastReviewed,
+  verificationScope,
+} = Astro.props;
+---
+
+<section class="review-meta" aria-labelledby="review-meta-heading">
+  <h2 id="review-meta-heading">Review and sources</h2>
+
+  <dl>
+    <div>
+      <dt>Written by</dt>
+      <dd>{writtenBy}</dd>
+    </div>
+    <div>
+      <dt>Reviewed by</dt>
+      <dd>{reviewedBy}</dd>
+    </div>
+    <div>
+      <dt>Last reviewed</dt>
+      <dd>
+        <time datetime={lastReviewed}>{formatDisplayDate(lastReviewed)}</time>
+      </dd>
+    </div>
+    <div>
+      <dt>Verification scope</dt>
+      <dd>{verificationScope}</dd>
+    </div>
+  </dl>
+
+  <p class="review-meta__links">
+    <a href="/sources/">View sources</a> ·
+    <a href="/corrections-policy/">Report a correction</a>
+  </p>
+</section>
+
+<style>
+  .review-meta dl {
+    display: grid;
+    gap: 0.625rem;
+    margin: 1rem 0;
+  }
+
+  .review-meta dt {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .review-meta dd {
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+
+  .review-meta__links {
+    font-size: 0.9375rem;
+  }
+
+  .review-meta__links a {
+    color: var(--color-primary);
+  }
+</style>

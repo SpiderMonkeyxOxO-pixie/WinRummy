@@ -1,0 +1,55 @@
+---
+import { formatDisplayDate } from "@lib/dates";
+import type { Source } from "@app-types/content";
+
+interface Props {
+  sources: readonly Source[];
+  headingLevel?: "h2" | "h3";
+}
+
+const { sources, headingLevel: Heading = "h2" } = Astro.props;
+---
+
+<section class="source-list" aria-labelledby="source-list-heading">
+  <Heading id="source-list-heading">Sources</Heading>
+
+  <ul>
+    {
+      sources.map((source) => (
+        <li>
+          <a href={source.url} target="_blank" rel="noopener noreferrer">
+            {source.label}
+          </a>
+          <span class="source-list__meta">
+            Checked{" "}
+            <time datetime={source.checkedAt}>{formatDisplayDate(source.checkedAt)}</time>
+            {source.note ? ` — ${source.note}` : ""}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .source-list ul {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  .source-list a {
+    color: var(--color-primary);
+    font-weight: 600;
+    word-break: break-word;
+  }
+
+  .source-list__meta {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    margin-top: 0.125rem;
+  }
+</style>

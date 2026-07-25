@@ -1,0 +1,56 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import UpdateCard from "@components/UpdateCard.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import { getUpdateImage } from "@lib/updateImages";
+
+const allUpdates = await getCollection("updates", ({ data }) => !data.draft);
+const sortedUpdates = allUpdates.sort(
+  (a, b) =>
+    new Date(b.data.publishedAt).getTime() - new Date(a.data.publishedAt).getTime(),
+);
+---
+
+<BaseLayout
+  title="Win Rummy Updates: Platform, APK & Safety Notes"
+  description="Dated updates on Win Rummy APK source rechecks, platform changes, listed games and India online gaming information, reviewed periodically."
+  canonicalPath="/updates/"
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: "Home", path: "/" },
+        { label: "Updates", path: "/updates/" },
+      ]}
+    />
+    <h1>Win Rummy Updates</h1>
+    <p class="updates-intro">
+      Dated notes on what we rechecked, what changed, and what remains unverified. Every
+      entry lists a last-reviewed date.
+    </p>
+
+    <div class="card-grid">
+      {
+        sortedUpdates.map((update) => (
+          <UpdateCard
+            title={update.data.title}
+            description={update.data.description}
+            publishedAt={update.data.publishedAt}
+            href={`/updates/${update.slug}/`}
+            {...(update.data.featuredImage
+              ? { image: getUpdateImage(update.data.featuredImage) }
+              : {})}
+          />
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .updates-intro {
+    color: var(--color-text-secondary);
+    max-width: var(--reading-width);
+  }
+</style>

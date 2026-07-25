@@ -1,0 +1,66 @@
+---
+import { buildFaqPageSchemaInput, serializeJsonLd } from "@lib/jsonLd";
+import type { Faq } from "@app-types/content";
+
+interface Props {
+  faqs: readonly Faq[];
+  headingLevel?: "h2" | "h3";
+}
+
+const { faqs, headingLevel: Heading = "h2" } = Astro.props;
+const schema = buildFaqPageSchemaInput(faqs);
+---
+
+<section class="faq-list" aria-labelledby="faq-heading">
+  <Heading id="faq-heading">Frequently asked questions</Heading>
+
+  {
+    faqs.map((faq, index) => (
+      <details class="faq-list__item" name="faq-group">
+        <summary>
+          {faq.question}
+          <span aria-hidden="true" class="faq-list__icon" />
+        </summary>
+        <p id={`faq-answer-${index}`}>{faq.answer}</p>
+      </details>
+    ))
+  }
+</section>
+
+<script is:inline type="application/ld+json" set:html={serializeJsonLd(schema)} />
+
+<style>
+  .faq-list__item {
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.875rem 0;
+  }
+
+  .faq-list__item summary {
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    list-style: none;
+  }
+
+  .faq-list__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-list__icon::before {
+    content: "+";
+    font-size: 1.25rem;
+    color: var(--color-primary);
+  }
+
+  .faq-list__item[open] .faq-list__icon::before {
+    content: "−";
+  }
+
+  .faq-list__item p {
+    margin: 0.75rem 0 0;
+    color: var(--color-text-secondary);
+  }
+</style>

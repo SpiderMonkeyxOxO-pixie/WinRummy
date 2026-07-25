@@ -1,0 +1,83 @@
+---
+import { Image } from "astro:assets";
+import type { Platform } from "@app-types/content";
+import { getPlatformImage } from "@lib/platformImages";
+
+interface Props {
+  platform: Platform;
+}
+
+const { platform } = Astro.props;
+const href = `/${platform.slug}/` as const;
+const image = getPlatformImage(platform.logoFile);
+---
+
+<article class="platform-card">
+  <Image src={image} alt="" width={56} height={56} class="platform-card__logo" />
+  <div class="platform-card__body">
+    <p class="eyebrow">{platform.category}</p>
+    <h3><a href={href}>{platform.name}</a></h3>
+    <a href={href} class="platform-card__link">View info →</a>
+  </div>
+</article>
+
+<style>
+  .platform-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 0.875rem;
+  }
+
+  .platform-card__logo {
+    flex-shrink: 0;
+    border-radius: 0.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .platform-card__body {
+    min-width: 0;
+    width: 100%;
+  }
+
+  @media (min-width: 40rem) {
+    .platform-card {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.875rem;
+      padding: 1rem;
+    }
+
+    .platform-card__logo {
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+  }
+
+  .platform-card h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+  }
+
+  .platform-card h3 a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .platform-card h3 a:hover {
+    color: var(--color-primary);
+  }
+
+  .platform-card__link {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+</style>

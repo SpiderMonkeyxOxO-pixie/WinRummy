@@ -1,0 +1,67 @@
+---
+interface Props {
+  sourceDomain: string;
+  url: string;
+}
+
+const { sourceDomain, url } = Astro.props;
+---
+
+<section class="platform-access" aria-labelledby="platform-access-title">
+  <p class="eyebrow">External access</p>
+  <h2 id="platform-access-title">Download source</h2>
+  <p class="platform-access__disclosure">
+    Promotional material for this platform names <strong>{sourceDomain}</strong> as its
+    source. We have not independently confirmed this is the platform's current, official
+    source. The link below is a placeholder pending that verification.
+  </p>
+  <a class="platform-access__button" href={url} rel="nofollow noopener noreferrer"
+    >Visit source (not independently verified)</a
+  >
+</section>
+
+<style>
+  .platform-access {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 1.5rem;
+    margin-block: 1.5rem;
+  }
+
+  .platform-access .eyebrow {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    color: var(--color-secondary);
+    margin: 0 0 0.5rem;
+  }
+
+  .platform-access h2 {
+    margin: 0 0 0.75rem;
+  }
+
+  .platform-access__disclosure {
+    color: var(--color-text-secondary);
+    font-size: 0.9375rem;
+    margin: 0 0 1.25rem;
+  }
+
+  .platform-access__button {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.5rem;
+    background: var(--color-primary);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+
+  .platform-access__button:hover,
+  .platform-access__button:focus-visible {
+    background: var(--color-primary-hover);
+  }
+</style>

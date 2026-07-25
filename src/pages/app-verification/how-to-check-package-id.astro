@@ -1,0 +1,72 @@
+---
+import ContentLayout from "@layouts/ContentLayout.astro";
+import ReviewMeta from "@components/ReviewMeta.astro";
+import InternalLinks from "@components/InternalLinks.astro";
+---
+
+<ContentLayout
+  title="How to Check an APK's Package ID"
+  description="Step-by-step instructions for finding and verifying an Android APK's package identifier, and why a mismatched ID is a warning sign, before installation."
+  canonicalPath="/app-verification/how-to-check-package-id/"
+  type="article"
+  publishedAt="2026-07-25"
+  updatedAt="2026-07-25"
+  breadcrumbs={[
+    { label: "Home", path: "/" },
+    { label: "App Verification", path: "/app-verification/" },
+    {
+      label: "How to Check Package ID",
+      path: "/app-verification/how-to-check-package-id/",
+    },
+  ]}
+>
+  <h1>How to Check an APK's Package ID</h1>
+
+  <p>
+    Every Android app has a package identifier, such as
+    <code>com.example.app</code>, that is meant to be unique. Comparing this ID against
+    what a platform publicly states is one of the simplest ways to catch a mismatched or
+    impostor APK file before installing it.
+  </p>
+
+  <h2>Steps</h2>
+  <ol>
+    <li>Download the APK file to your device but do not open or install it yet.</li>
+    <li>
+      Use a reputable, offline package-inspector app (many free options exist on the Play
+      Store) to open the APK file without installing it.
+    </li>
+    <li>Note the package name shown by the inspector tool.</li>
+    <li>
+      Compare that package name against any package ID the platform itself publishes on
+      its official pages or app-store listing, if one exists.
+    </li>
+    <li>
+      If the package ID does not match, or the platform has never published one to compare
+      against, treat this as an unresolved risk rather than assuming it is safe.
+    </li>
+  </ol>
+
+  <h2>Why this matters</h2>
+  <p>
+    A mismatched package ID can indicate a repackaged, cloned or unofficial build of an
+    app — sometimes with additional, unwanted code bundled in. This single check does not
+    guarantee safety on its own, which is why we recommend running it alongside the other
+    checks in our <a href="/win-rummy-safety/">safety checklist</a>.
+  </p>
+
+  <ReviewMeta
+    verificationScope="General Android package-inspection guidance, applicable to any APK file."
+  />
+
+  <InternalLinks
+    links={[
+      { label: "Win Rummy APK", href: "/win-rummy-apk/" },
+      {
+        label: "How to Check App Publisher",
+        href: "/app-verification/how-to-check-app-publisher/",
+      },
+      { label: "Win Rummy Safety", href: "/win-rummy-safety/" },
+    ]}
+  />
+</ContentLayout>

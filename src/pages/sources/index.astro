@@ -1,0 +1,35 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import SourceList from "@components/SourceList.astro";
+import { SITE_SOURCES } from "@data/sources";
+import { formatDisplayDate } from "@lib/dates";
+import { SITE_CONFIG } from "@config/site";
+---
+
+<BaseLayout
+  title="Sources & References | WinRummyIndia.com"
+  description="The publicly available government and regulatory sources referenced across WinRummyIndia.com, with the date each was last checked."
+  canonicalPath="/sources/"
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: "Home", path: "/" },
+        { label: "Sources", path: "/sources/" },
+      ]}
+    />
+
+    <h1>Sources</h1>
+    <p>
+      This page lists the general sources referenced across WinRummyIndia.com.
+      Page-specific sources appear at the bottom of the relevant page. All facts on this
+      site were last reviewed on
+      <time datetime={SITE_CONFIG.lastReviewed}
+        >{formatDisplayDate(SITE_CONFIG.lastReviewed)}</time
+      >.
+    </p>
+
+    <SourceList sources={SITE_SOURCES} />
+  </div>
+</BaseLayout>
