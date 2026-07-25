@@ -40,6 +40,16 @@ const webSiteSchema = buildWebSiteSchema();
       type="application/ld+json"
       set:html={serializeJsonLd(webSiteSchema)}
     />
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-Y2H4VH84H7"
+    ></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-Y2H4VH84H7");
+    </script>
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
