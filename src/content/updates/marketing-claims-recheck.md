@@ -16,6 +16,7 @@ sources:
     url: "https://example.com/"
 draft: false
 noindex: false
+featuredImage: "marketing-claims-recheck.jpg"
 verificationStatus: "not-independently-verified"
 ---
 
