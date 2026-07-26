@@ -17,12 +17,27 @@ const faqs: readonly Faq[] = [
     answer:
       "No. We do not publish user counts, download totals or review counts we cannot verify. Those figures are frequently inflated or fabricated across the APK information space.",
   },
+  {
+    question: "Is Win Rummy's advertised download count or star rating accurate?",
+    answer:
+      "We have no way to independently confirm download counts or star ratings displayed on any promotional page, since these figures are self-reported and not linked to a verifiable third-party source like an official app store listing. Treat large, round download numbers and high star ratings on a platform's own marketing pages as unverified claims rather than confirmed facts.",
+  },
+  {
+    question: "Are the large win amounts shown in testimonials real?",
+    answer:
+      "We cannot verify individual testimonials, win amounts or user stories published on any platform's own marketing pages. Testimonials are chosen and published by the platform itself, and there is no independent mechanism shown to confirm they represent typical outcomes rather than selected best cases.",
+  },
+  {
+    question: "Should a large bonus offer affect whether I trust a platform?",
+    answer:
+      "Not on its own. A prominent bonus offer is a marketing incentive, not a safety or legitimacy signal. Run the same checks — publisher identity, package ID, permissions, source domain, privacy policy — regardless of how large the advertised bonus is.",
+  },
 ];
 ---
 
 <BaseLayout
-  title="Win Rummy Review: What We Could Verify"
-  description="A neutral review of publicly available Win Rummy information, separating platform claims from independently confirmed facts."
+  title="Win Rummy Review: Is It Legit? What We Could Verify"
+  description="A neutral WinRummy review: what we could verify, what remains unconfirmed, and how to read download counts, star ratings, bonuses and win testimonials critically."
   canonicalPath="/win-rummy-review/"
 >
   <div class="container">
@@ -71,6 +86,42 @@ const faqs: readonly Faq[] = [
       </ul>
     </section>
 
+    <section aria-labelledby="marketing-claims-heading">
+      <h2 id="marketing-claims-heading">Reading marketing claims critically</h2>
+      <p>
+        Promotional pages for real-money gaming apps commonly feature a similar set of
+        marketing elements: large download counts, near-perfect star ratings, prominent
+        bonus offers, and testimonials describing large wins. None of these are unique to
+        any one platform, and none of them are independently verifiable from the outside.
+        Here's how we think about each one.
+      </p>
+      <p>
+        <strong>Download counts and star ratings.</strong> When a figure like this appears
+        on a platform's own marketing page rather than an official app store listing, there
+        is no independent source to check it against. A round, large number is not evidence
+        of anything beyond the fact that the platform chose to display it.
+      </p>
+      <p>
+        <strong>Win testimonials.</strong> A platform selects which testimonials to publish.
+        Even if a testimonial describes a real event, a handful of published success stories
+        say nothing about typical outcomes for the average user, and real-money games
+        involve real risk of loss for most participants by design.
+      </p>
+      <p>
+        <strong>Bonus and welcome offers.</strong> A large advertised bonus is a customer
+        acquisition tool, not a safety, legality or fairness signal. Bonus terms — wagering
+        requirements, withdrawal minimums, expiry windows — determine what a bonus is
+        actually worth, and those details are set entirely by the platform.
+      </p>
+      <p>
+        None of this means a specific claim is false. It means these claims cannot be
+        confirmed from public information alone, so we don't repeat them as fact, and we'd
+        suggest treating any large claim the same way regardless of which platform makes it.
+        See our <a href="/updates/marketing-claims-recheck/">dated recheck of these claims</a>
+        for more detail.
+      </p>
+    </section>
+
     <section aria-labelledby="faq-heading">
       <FaqList faqs={faqs} />
     </section>
@@ -87,6 +138,7 @@ const faqs: readonly Faq[] = [
           { label: "Win Rummy App", href: "/win-rummy-app/" },
           { label: "Win Rummy Safety", href: "/win-rummy-safety/" },
           { label: "Win Rummy APK", href: "/win-rummy-apk/" },
+          { label: "Win Rummy Referral Code", href: "/win-rummy-referral-code/" },
         ]}
       />
     </section>
