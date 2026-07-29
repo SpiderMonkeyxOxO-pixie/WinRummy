@@ -17,13 +17,17 @@ const {
 
 validateApkConfig(APK_CONFIG);
 
+const isSelfHosted = new URL(APK_CONFIG.url).host === Astro.site?.host;
+
 const rel = APK_CONFIG.isAffiliate
   ? "sponsored nofollow noopener noreferrer"
   : "nofollow noopener noreferrer";
 
 const disclosure = APK_CONFIG.isAffiliate
   ? "Disclosure: This is an external partner link. WinRummyIndia.com may receive compensation from eligible referrals. The external provider controls the app file, account process and service."
-  : "You are leaving WinRummyIndia.com. The APK is hosted by an external provider. Check the publisher, package ID, file source and requested permissions before installation.";
+  : isSelfHosted
+    ? "This APK file is hosted directly by WinRummyIndia.com. Still check the publisher, package ID and requested permissions before installation."
+    : "You are leaving WinRummyIndia.com. The APK is hosted by an external provider. Check the publisher, package ID, file source and requested permissions before installation.";
 ---
 
 <section
@@ -31,7 +35,13 @@ const disclosure = APK_CONFIG.isAffiliate
   aria-labelledby={headingId}
 >
   <p class="eyebrow">
-    {APK_CONFIG.isAffiliate ? "External partner link" : "External APK access"}
+    {
+      APK_CONFIG.isAffiliate
+        ? "External partner link"
+        : isSelfHosted
+          ? "APK download"
+          : "External APK access"
+    }
   </p>
 
   <Heading id={headingId}>Win Rummy APK source</Heading>
@@ -42,7 +52,7 @@ const disclosure = APK_CONFIG.isAffiliate
 
   <dl class="apk-download-box__meta">
     <div>
-      <dt>External host</dt>
+      <dt>{isSelfHosted ? "Source domain" : "External host"}</dt>
       <dd>{APK_CONFIG.host}</dd>
     </div>
 

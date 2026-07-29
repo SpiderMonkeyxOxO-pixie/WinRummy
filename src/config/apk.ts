@@ -1,20 +1,17 @@
 import type { ApkConfig } from "@app-types/apk";
 
 /**
- * PRE-LAUNCH ACTION REQUIRED
- * This URL and host are development placeholders. Replace both with the
- * real, independently checked external APK source before deploying to
- * production. `npm run test` fails while a REPLACE_WITH_ placeholder is
- * present; this placeholder intentionally uses a different pattern so
- * local development builds succeed, but it must not be shipped.
+ * Self-hosted APK: the file lives in `public/downloads/` and is served
+ * from this same domain, so `url`/`host` point at winrummyindia.com
+ * itself rather than a third-party source.
  */
 export const APK_CONFIG = {
-  url: "https://winrummyindia.com/",
+  url: "https://winrummyindia.com/downloads/winrummy_8JT9D83WCC3.apk",
   host: "winrummyindia.com",
   buttonLabel: "Visit APK Download Source",
   linkType: "external",
   verificationStatus: "not-independently-verified",
-  lastChecked: "2026-07-25",
+  lastChecked: "2026-07-29",
   fileFormat: "Android APK",
   isAffiliate: false,
 } satisfies ApkConfig;

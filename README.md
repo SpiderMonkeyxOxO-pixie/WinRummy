@@ -63,18 +63,17 @@ the URL is missing, still contains a `REPLACE_WITH` placeholder, isn't HTTPS, is
 missing a host, has an invalid `lastChecked` date, or if `isAffiliate` conflicts with
 `linkType`.
 
-### ⚠️ Pre-launch action required
+### APK is self-hosted
 
-`src/config/apk.ts` currently ships with a **development placeholder**
-(`https://example.com/downloads/win-rummy-latest.apk`). It passes validation so local
-builds succeed, but it is not a real APK source. Before deploying to production:
+`src/config/apk.ts` points at a file in `public/downloads/` served from
+winrummyindia.com itself (not a third-party source). `ApkDownloadBox.astro` derives
+`isSelfHosted` by comparing `APK_CONFIG.url`'s host against `Astro.site`, and adjusts
+the eyebrow label, disclosure copy and "Source domain"/"External host" field label
+accordingly. If the APK ever moves back to a third-party host, just update `url` and
+`host` in `src/config/apk.ts` — the copy will switch back automatically.
 
-1. Replace `url` and `host` in `src/config/apk.ts` with the real, independently
-   checked external APK source.
-2. Update `lastChecked` to the date you verified it.
-3. Update `src/data/appFacts.ts`, `src/data/sources.ts` and the identity tables on the
-   homepage / `/win-rummy-apk/` with any facts you can now independently confirm.
-4. Update the placeholder contact email in `src/pages/contact/index.astro`.
+Remaining pre-launch item: update the placeholder contact email in
+`src/pages/contact/index.astro`.
 
 ## Content collections
 
