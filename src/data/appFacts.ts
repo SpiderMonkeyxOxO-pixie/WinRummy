@@ -25,25 +25,25 @@ export const APP_FACTS: readonly AppFact[] = [
   {
     label: "Publisher",
     value: "WinRummy",
-    status: "verified",
+    status: "platform-claim",
     checkedAt: "2026-07-25",
   },
   {
     label: "Version",
     value: "1.0.0",
-    status: "verified",
+    status: "platform-claim",
     checkedAt: "2026-07-25",
   },
   {
     label: "File size",
     value: "35–53 MB",
-    status: "verified",
+    status: "platform-claim",
     checkedAt: "2026-07-25",
   },
   {
     label: "Android requirement",
     value: "3 GB RAM, 32 GB storage",
-    status: "verified",
+    status: "platform-claim",
     checkedAt: "2026-07-25",
   },
   {
@@ -60,8 +60,8 @@ export const APP_FACTS: readonly AppFact[] = [
   },
   {
     label: "Verification status",
-    value: "Verified (page metadata check)",
-    status: "verified",
+    value: "Not independently verified beyond page metadata",
+    status: "not-independently-verified",
     checkedAt: "2026-07-25",
   },
 ] as const;

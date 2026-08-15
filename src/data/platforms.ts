@@ -23,7 +23,10 @@ export const PLATFORMS: readonly Platform[] = [
   { slug: "bingo101", name: "Bingo101", category: "Bingo", sourceDomain: "winrummyindia.com", logoFile: "bingo101.webp", url: "https://bingo101.info/?code=3WFYXGESSL8&t=1781949273" },
   { slug: "boss-rummy", name: "Boss Rummy", category: "Card game (Rummy)", sourceDomain: "winrummyindia.com", logoFile: "boss-rummy.webp", url: "https://www.bossrummyv.com/?code=9HF54MYMV8X&t=1781969528" },
   { slug: "club-inr", name: "Club INR", category: "Mixed", sourceDomain: "winrummyindia.com", logoFile: "club-inr.webp", url: "https://clubinr2.top/?code=WZJ9KYQMY2X&t=1781949863" },
-  { slug: "dhan-game", name: "Dhan Game", category: "Mixed", sourceDomain: "winrummyindia.com", logoFile: "dhan-game.webp", url: "https://dhanwinplay.com/?code=L2VRQRRF2UK&t=1784778249" },
+  // "dhan-game" removed in Phase 3 Wave 2 (see phase3/WINRUMMYINDIA_COM_WAVE1_IMPLEMENTATION.md):
+  // confirmed zero-equity entity-trespass conflict against DhanGame.co, the assigned
+  // specialist. Distinct from the other unassigned-brand entries below, which remain
+  // pending a separate, still-open business decision (phase3/BUSINESS_DECISIONS_PENDING.md #5).
   { slug: "game-rummy", name: "Game Rummy", category: "Card game (Rummy)", sourceDomain: "winrummyindia.com", logoFile: "game-rummy.webp", url: "https://gamerummyq.com/?code=GAF5Y5CUMVU&t=1781950990" },
   { slug: "gogo-rummy", name: "GoGo Rummy", category: "Card game (Rummy)", sourceDomain: "winrummyindia.com", logoFile: "gogo-rummy.webp", url: "https://www.gogorummy30.com/?code=V4U7LU1TUDZ&t=1781951275" },
   { slug: "hi-rummy", name: "Hi Rummy", category: "Card game (Rummy)", sourceDomain: "winrummyindia.com", logoFile: "hi-rummy.webp", url: "https://joinhirummy.cc/?code=RX37ZA9H7G7&t=1781952763" },
@@ -61,7 +64,11 @@ export const PLATFORMS: readonly Platform[] = [
   { slug: "top-rummy", name: "Top Rummy", category: "Card game (Rummy)", sourceDomain: "winrummyindia.com", logoFile: "top-rummy.webp", url: "https://www.toprummy.cc/?code=M4GW3PJNE81&t=1781967667" },
   { slug: "yn777", name: "YN777", category: "Casino-style", sourceDomain: "winrummyindia.com", logoFile: "yn777.webp", url: "https://www.y754.com/?code=4SW8P8RDE8P&t=1781968442" },
   { slug: "yono777", name: "Yono777", category: "Casino-style", sourceDomain: "winrummyindia.com", logoFile: "yono777.webp", url: "https://uono777.co/?code=F9MPD4LNMMX&t=1781970461" },
-  { slug: "yono-arcade", name: "Yono Arcade", category: "Mixed", sourceDomain: "winrummyindia.com", logoFile: "yono-arcade.webp", url: "https://yonoofficial1.com/?code=96LVCHSK6LN&t=1781968544" },
+  // "yono-arcade" removed in Phase 3 Wave 2 (see phase3/WINRUMMYINDIA_COM_WAVE1_IMPLEMENTATION.md):
+  // confirmed zero-equity entity-trespass conflict against AllYonoArcade.com, the assigned
+  // specialist. "yono777" (above) intentionally left untouched — Yono 777 ownership is a
+  // separate, still-open portfolio-wide business decision (phase3/BUSINESS_DECISIONS_PENDING.md #3)
+  // this pass does not resolve.
   { slug: "yono-games", name: "Yono Games", category: "Mixed", sourceDomain: "winrummyindia.com", logoFile: "yono-games.webp", url: "https://yonogamese.com/?code=GK19NGYEZT2&t=1781968659" },
   { slug: "yono-rummy", name: "Yono Rummy", category: "Card game (Rummy)", sourceDomain: "winrummyindia.com", logoFile: "yono-rummy.webp", url: "https://yonorummy044.com/?code=VIPDW9AGUXM&t=1781968802" },
   { slug: "yono-slots", name: "Yono Slots", category: "Slots", sourceDomain: "winrummyindia.com", logoFile: "yono-slots.webp", url: "https://www.uonoslots.fun/?code=59YLFBFUNDL&t=1781968918" },

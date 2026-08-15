@@ -24,8 +24,8 @@ export const SOCIAL_CHANNELS: readonly SocialChannel[] = [
   },
   {
     id: "support",
-    label: "Customer Support Chat",
-    description: "Live chat support.",
+    label: "Support Chat (Third-Party, Unverified)",
+    description: "External live-chat link. We have not verified who operates it.",
     url: "https://www.winrummysupport.com/chat/pc/v6/index.html?sysnum=35653814f1804b1baad2585bcead5f6f",
     kind: "support",
   },
