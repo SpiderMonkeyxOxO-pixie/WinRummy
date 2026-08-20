@@ -1,0 +1,124 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import FaqList from "@components/FaqList.astro";
+import ReviewMeta from "@components/ReviewMeta.astro";
+import InternalLinks from "@components/InternalLinks.astro";
+import type { Faq } from "@app-types/content";
+
+const faqs: readonly Faq[] = [
+  {
+    question: "Can strategy guarantee a win in Win Rummy?",
+    answer:
+      "No. Rummy is generally classified as a skill-predominant game rather than pure chance, which means better decisions can improve your results over many hands — but no strategy removes the role of the cards you're dealt or eliminates losses on any individual hand.",
+  },
+  {
+    question: "Is there a single best strategy for every table format?",
+    answer:
+      "No. Points, Deals and Pool formats reward slightly different approaches — a play that makes sense when you're trying to minimize points in a Pool game can be the wrong call in a single Points hand. General principles carry across formats, but the specific decision often doesn't.",
+  },
+  {
+    question: "Do these tips apply to Win Rummy specifically, or rummy generally?",
+    answer:
+      "These are general 13-card Indian rummy principles that apply across most real-money rummy apps, including Win Rummy. This page does not describe any Win Rummy-specific mechanic beyond its standard Points, Deals and Pool formats.",
+  },
+];
+---
+
+<BaseLayout
+  title="Win Rummy Strategy: Common Beginner Mistakes to Avoid"
+  description="General 13-card rummy strategy basics and the most common mistakes new players make on Win Rummy's Points, Deals and Pool tables — not a guarantee of winning, just fewer avoidable losses."
+  canonicalPath="/win-rummy-strategy/"
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: "Home", path: "/" },
+        { label: "Win Rummy Strategy", path: "/win-rummy-strategy/" },
+      ]}
+    />
+
+    <h1>Win Rummy Strategy: Common Beginner Mistakes to Avoid</h1>
+
+    <section aria-labelledby="short-answer-heading">
+      <h2 id="short-answer-heading">The short answer</h2>
+      <p>
+        <strong>Unresolved information:</strong> No strategy can guarantee an outcome in a
+        real-money card game, and this page does not claim otherwise. What follows are general
+        13-card rummy principles and the mistakes that most reliably cost new players games,
+        adapted to the table formats <a href="/win-rummy-games/">Win Rummy lists</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="mistakes-heading">
+      <h2 id="mistakes-heading">Common beginner mistakes</h2>
+      <ul>
+        <li>
+          <strong>Holding onto high-value cards too long.</strong> A King or Ace that isn't
+          forming a set quickly is expensive dead weight if an opponent declares first. Discard
+          high cards that aren't working early rather than late.
+        </li>
+        <li>
+          <strong>Ignoring what opponents discard.</strong> Discards are the only visible signal
+          you get about what other players don't need — tracking them, even loosely, tells you
+          which sequences are getting harder to complete.
+        </li>
+        <li>
+          <strong>Delaying the pure sequence.</strong> Most Indian rummy variants require at least
+          one pure sequence (no joker) before a hand can be declared. New players often chase
+          sets first and scramble for a pure sequence too late.
+        </li>
+        <li>
+          <strong>Misjudging joker value.</strong> A joker is worth exactly as much as the card it
+          replaces in the specific meld you use it in — hoarding jokers for a "better" use later
+          often costs more points than using one now.
+        </li>
+        <li>
+          <strong>Playing every hand the same way regardless of format.</strong> A Pool Rummy hand
+          where you're already close to elimination calls for a more conservative discard pattern
+          than an early Points hand where the downside of losing one round is small.
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="format-notes-heading">
+      <h2 id="format-notes-heading">How format changes the right call</h2>
+      <p>
+        <strong>Points Rummy</strong> — each hand is scored independently, so the cost of folding
+        (dropping) early on a bad hand is small and predictable. Folding a weak hand early is
+        usually correct rather than fighting to complete it.
+      </p>
+      <p>
+        <strong>Deals Rummy</strong> — play spans a fixed number of deals with chips distributed
+        upfront, so protecting your chip stack across the full set of deals matters more than
+        winning any single one.
+      </p>
+      <p>
+        <strong>Pool Rummy</strong> — points accumulate toward an elimination threshold (commonly
+        101 or 201), so your risk tolerance should tighten as your running total approaches that
+        limit.
+      </p>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <FaqList faqs={faqs} />
+    </section>
+
+    <section aria-labelledby="review-meta-heading">
+      <ReviewMeta
+        verificationScope="General 13-card Indian rummy strategy principles, not specific to any account, table or verified outcome on Win Rummy."
+      />
+    </section>
+
+    <section aria-labelledby="internal-links-heading">
+      <InternalLinks
+        links={[
+          { label: "Win Rummy Games", href: "/win-rummy-games/" },
+          { label: "Win Rummy Review", href: "/win-rummy-review/" },
+          { label: "Win Rummy App", href: "/win-rummy-app/" },
+          { label: "Win Rummy Safety", href: "/win-rummy-safety/" },
+        ]}
+      />
+    </section>
+  </div>
+</BaseLayout>

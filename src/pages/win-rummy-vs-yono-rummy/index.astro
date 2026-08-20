@@ -1,0 +1,119 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import FaqList from "@components/FaqList.astro";
+import ReviewMeta from "@components/ReviewMeta.astro";
+import InternalLinks from "@components/InternalLinks.astro";
+import type { Faq } from "@app-types/content";
+
+const faqs: readonly Faq[] = [
+  {
+    question: "Is Win Rummy the same app as Yono Rummy?",
+    answer:
+      "No. They are two separate real-money rummy apps with different publishers, different download sources, and different track records. Sharing part of a name is not evidence of any relationship between them.",
+  },
+  {
+    question: "Why do Win Rummy and Yono Rummy get confused so often?",
+    answer:
+      "Both names sit inside a much larger naming pattern used across dozens of real-money card and rummy apps in India, several of which reuse words like \"Win,\" \"Yono,\" \"Rummy\" and \"Gold\" in different combinations. That overlap in naming convention, not any actual business relationship, is what drives the confusion.",
+  },
+  {
+    question: "Does WinRummyIndia.com cover Yono Rummy too?",
+    answer:
+      "No. This site's scope is Win Rummy specifically. For Yono Rummy or other Yono-branded apps, see the relevant specialist site in that portfolio rather than assuming this site's information applies to them.",
+  },
+  {
+    question: "If I already installed Yono Rummy, is my information relevant to Win Rummy?",
+    answer:
+      "Not necessarily. Account details, referral codes, promo codes and app permissions on one platform do not carry over to the other. Treat them as two separate installs with two separate sets of terms.",
+  },
+];
+---
+
+<BaseLayout
+  title="Win Rummy vs Yono Rummy: Are They the Same App?"
+  description="Win Rummy and Yono Rummy are two separate real-money rummy apps that get mixed up because of overlapping naming — here's how to tell them apart before you search, download or compare."
+  canonicalPath="/win-rummy-vs-yono-rummy/"
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: "Home", path: "/" },
+        { label: "Win Rummy vs Yono Rummy", path: "/win-rummy-vs-yono-rummy/" },
+      ]}
+    />
+
+    <h1>Win Rummy vs Yono Rummy: Are They the Same App?</h1>
+
+    <section aria-labelledby="short-answer-heading">
+      <h2 id="short-answer-heading">The short answer</h2>
+      <p>
+        <strong>Independently observed fact:</strong> Win Rummy and Yono Rummy are two distinct
+        real-money rummy apps. They are not the same product, do not share the same publisher as
+        far as this site has been able to establish, and a download link or account for one does
+        not grant access to the other.
+      </p>
+    </section>
+
+    <section aria-labelledby="why-confused-heading">
+      <h2 id="why-confused-heading">Why the two names get mixed up</h2>
+      <p>
+        <strong>Platform claim / naming pattern:</strong> Neither app has claimed a relationship
+        with the other on any official channel this site has checked. The confusion instead comes
+        from a much wider naming pattern across the real-money rummy app category in India, where
+        short, generic English words — Win, Yono, Rummy, Gold, Star, Master — get combined and
+        recombined across dozens of unrelated apps from different publishers. Searching for one
+        app's name will often surface results, ads or forum posts about a differently-named app
+        using an overlapping word.
+      </p>
+      <p>
+        <strong>Unresolved information:</strong> This site has not independently verified the
+        publisher or corporate structure behind Yono Rummy, and makes no claim about it one way or
+        the other. Readers researching Yono Rummy specifically should look for that app's own
+        dedicated, independently-reviewed information rather than treating anything on this site
+        as applicable to it.
+      </p>
+    </section>
+
+    <section aria-labelledby="how-to-tell-apart-heading">
+      <h2 id="how-to-tell-apart-heading">How to confirm which app you actually have</h2>
+      <ul>
+        <li>
+          Check the exact app name shown on the install screen or your device's app drawer —
+          "Win Rummy" and "Yono Rummy" will display as distinct names, not variants of each other.
+        </li>
+        <li>
+          Compare the download source domain against the one published on this site's own
+          <a href="/win-rummy-download/">download and safety guide</a> before assuming a link
+          you found elsewhere is for the correct app.
+        </li>
+        <li>
+          Do not assume a referral code, promo code or bonus term described for one app applies to
+          the other — see our <a href="/win-rummy-referral-code/">referral code page</a> for how
+          Win Rummy's own codes work.
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <FaqList faqs={faqs} />
+    </section>
+
+    <section aria-labelledby="review-meta-heading">
+      <ReviewMeta
+        verificationScope="General, publicly available information comparing app naming and publicly visible facts. No claim is made about Yono Rummy's own publisher, terms or legitimacy beyond what is stated here."
+      />
+    </section>
+
+    <section aria-labelledby="internal-links-heading">
+      <InternalLinks
+        links={[
+          { label: "Win Rummy Review", href: "/win-rummy-review/" },
+          { label: "Win Rummy Download", href: "/win-rummy-download/" },
+          { label: "Win Rummy Official Website", href: "/win-rummy-official-website/" },
+          { label: "Win Rummy Safety", href: "/win-rummy-safety/" },
+        ]}
+      />
+    </section>
+  </div>
+</BaseLayout>
