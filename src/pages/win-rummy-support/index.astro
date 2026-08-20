@@ -1,9 +1,11 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import Breadcrumbs from "@components/Breadcrumbs.astro";
 import FaqList from "@components/FaqList.astro";
 import ReviewMeta from "@components/ReviewMeta.astro";
 import InternalLinks from "@components/InternalLinks.astro";
+import featuredImage from "../../assets/blog/win-rummy-support.jpg";
 import type { Faq } from "@app-types/content";
 
 const faqs: readonly Faq[] = [
@@ -34,6 +36,7 @@ const faqs: readonly Faq[] = [
   title="Win Rummy Customer Support: How to Get Help"
   description="Independent guidance on finding Win Rummy's own in-app support — this site has no access to accounts or transactions and cannot resolve account issues directly."
   canonicalPath="/win-rummy-support/"
+  image={featuredImage.src}
 >
   <div class="container">
     <Breadcrumbs
@@ -44,6 +47,14 @@ const faqs: readonly Faq[] = [
     />
 
     <h1>Win Rummy Customer Support: How to Get Help</h1>
+
+    <Image
+      src={featuredImage}
+      alt="Win Rummy customer support guide"
+      width={1200}
+      height={675}
+      style="border-radius: 8px; margin: 16px 0;"
+    />
 
     <section aria-labelledby="short-answer-heading">
       <h2 id="short-answer-heading">The short answer</h2>

@@ -1,9 +1,11 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import Breadcrumbs from "@components/Breadcrumbs.astro";
 import FaqList from "@components/FaqList.astro";
 import ReviewMeta from "@components/ReviewMeta.astro";
 import InternalLinks from "@components/InternalLinks.astro";
+import featuredImage from "../../assets/blog/win-rummy-vs-yono-rummy.jpg";
 import type { Faq } from "@app-types/content";
 
 const faqs: readonly Faq[] = [
@@ -34,6 +36,7 @@ const faqs: readonly Faq[] = [
   title="Win Rummy vs Yono Rummy: Are They the Same App?"
   description="Win Rummy and Yono Rummy are two separate real-money rummy apps that get mixed up because of overlapping naming — here's how to tell them apart before you search, download or compare."
   canonicalPath="/win-rummy-vs-yono-rummy/"
+  image={featuredImage.src}
 >
   <div class="container">
     <Breadcrumbs
@@ -44,6 +47,14 @@ const faqs: readonly Faq[] = [
     />
 
     <h1>Win Rummy vs Yono Rummy: Are They the Same App?</h1>
+
+    <Image
+      src={featuredImage}
+      alt="Win Rummy vs Yono Rummy comparison"
+      width={1200}
+      height={675}
+      style="border-radius: 8px; margin: 16px 0;"
+    />
 
     <section aria-labelledby="short-answer-heading">
       <h2 id="short-answer-heading">The short answer</h2>

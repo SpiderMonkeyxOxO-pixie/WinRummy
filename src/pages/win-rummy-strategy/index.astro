@@ -1,9 +1,11 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import Breadcrumbs from "@components/Breadcrumbs.astro";
 import FaqList from "@components/FaqList.astro";
 import ReviewMeta from "@components/ReviewMeta.astro";
 import InternalLinks from "@components/InternalLinks.astro";
+import featuredImage from "../../assets/blog/win-rummy-strategy.jpg";
 import type { Faq } from "@app-types/content";
 
 const faqs: readonly Faq[] = [
@@ -29,6 +31,7 @@ const faqs: readonly Faq[] = [
   title="Win Rummy Strategy: Common Beginner Mistakes to Avoid"
   description="General 13-card rummy strategy basics and the most common mistakes new players make on Win Rummy's Points, Deals and Pool tables — not a guarantee of winning, just fewer avoidable losses."
   canonicalPath="/win-rummy-strategy/"
+  image={featuredImage.src}
 >
   <div class="container">
     <Breadcrumbs
@@ -39,6 +42,14 @@ const faqs: readonly Faq[] = [
     />
 
     <h1>Win Rummy Strategy: Common Beginner Mistakes to Avoid</h1>
+
+    <Image
+      src={featuredImage}
+      alt="Win Rummy strategy and common beginner mistakes"
+      width={1200}
+      height={675}
+      style="border-radius: 8px; margin: 16px 0;"
+    />
 
     <section aria-labelledby="short-answer-heading">
       <h2 id="short-answer-heading">The short answer</h2>
