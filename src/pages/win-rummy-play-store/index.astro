@@ -1,0 +1,197 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import FaqList from "@components/FaqList.astro";
+import ReviewMeta from "@components/ReviewMeta.astro";
+import InternalLinks from "@components/InternalLinks.astro";
+import IdentityTable from "@components/IdentityTable.astro";
+import featuredImage from "../../assets/blog/win-rummy-play-store.webp";
+import { APK_INSPECTION } from "@data/apkInspection";
+import type { Faq } from "@app-types/content";
+
+const thisSiteRows = [
+  { label: "App name shown", value: "Win Rummy" },
+  { label: "Package ID", value: APK_INSPECTION.packageId },
+  { label: "Publisher (platform claim)", value: "WinRummy" },
+  {
+    label: "Distribution",
+    value: "Direct APK, hosted on winrummyindia.com — not on Google Play",
+  },
+  {
+    label: "Version inspected",
+    value: `${APK_INSPECTION.versionName} (build ${APK_INSPECTION.versionCode}), inspected ${APK_INSPECTION.inspectedAt}`,
+  },
+  {
+    label: "Signing certificate",
+    value: `Self-signed, ${APK_INSPECTION.signer.subject}`,
+  },
+  {
+    label: "Permissions",
+    value: `${APK_INSPECTION.permissions.length} read from the manifest — no SMS, contacts, camera, location, microphone or storage access`,
+  },
+];
+
+const playStoreRows = [
+  { label: "App name shown", value: "Win Rummy" },
+  { label: "Package ID", value: "com.vtech.winrummy" },
+  { label: "Developer name on listing (platform claim)", value: "V-Tech Studios" },
+  { label: "Distribution", value: "Google Play Store" },
+  {
+    label: "Version inspected",
+    value: "Not independently verified — not installed or inspected by this site",
+  },
+  { label: "Signing certificate", value: "Not independently verified" },
+  {
+    label: "Permissions",
+    value: "Not independently verified — check the app's own Data safety section on its Play Store listing",
+  },
+];
+
+const faqs: readonly Faq[] = [
+  {
+    question: "Is the Win Rummy covered on this site available on Google Play?",
+    answer:
+      "No. The Win Rummy APK inspected on this site (package com.winrmy.joy.games) is distributed only as a direct APK file, not through Google Play. A separate app also named Win Rummy, published by V-Tech Studios under the package com.vtech.winrummy, is listed on Google Play. The two don't share a package ID, so Android treats them as completely unrelated apps regardless of the shared name.",
+  },
+  {
+    question: "Who publishes the Win Rummy app on Google Play?",
+    answer:
+      "Platform claim: Google Play's own listing names V-Tech Studios as the publisher of the com.vtech.winrummy app. This site has not inspected that app's manifest, permissions or signing certificate, and makes no claim about its safety or legitimacy beyond confirming it is a separate app from the one covered here.",
+  },
+  {
+    question: "Can I use my account, referral code or progress from one Win Rummy app on the other?",
+    answer:
+      "No. Because the two apps have different package IDs and, as far as this site has verified, different publishers, an account, login, referral code or saved progress created in one app has no connection to the other.",
+  },
+  {
+    question: "Which Win Rummy app does this site review?",
+    answer:
+      "This site reviews and hosts the Win Rummy APK with package ID com.winrmy.joy.games, distributed directly from winrummyindia.com rather than through Google Play. See our Win Rummy APK page for its full manifest, certificate and permission details.",
+  },
+  {
+    question: "Does installing from Google Play make an app automatically safer than an APK?",
+    answer:
+      "Not automatically, but a Play Store listing does go through Google's own app review and carries a visible Data safety section that an outside APK doesn't. If you choose the Google Play version, treat it as a separate research task: check its own permissions and developer details rather than assuming this site's APK review applies to it.",
+  },
+];
+---
+
+<BaseLayout
+  title="Win Rummy on Google Play: Same App or a Different One?"
+  description='A different "Win Rummy" app exists on Google Play. Compare package IDs, publishers and download sources before installing either one.'
+  canonicalPath="/win-rummy-play-store/"
+  image={featuredImage.src}
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: "Home", path: "/" },
+        { label: "Win Rummy on Google Play", path: "/win-rummy-play-store/" },
+      ]}
+    />
+
+    <h1>Win Rummy on Google Play: Same App or a Different One?</h1>
+
+    <Image
+      src={featuredImage}
+      alt="Win Rummy APK icon next to a separate Win Rummy Google Play listing"
+      width={1200}
+      height={675}
+      style="border-radius: 8px; margin: 16px 0;"
+    />
+
+    <section aria-labelledby="short-answer-heading">
+      <h2 id="short-answer-heading">The short answer</h2>
+      <p>
+        <strong>Independently observed fact:</strong> There are two different apps named
+        "Win Rummy." The one inspected on this site carries the package ID
+        <code>{APK_INSPECTION.packageId}</code> and is distributed only as a direct APK from
+        winrummyindia.com. A separate app with the same display name, package ID
+        <code>com.vtech.winrummy</code>, is listed on Google Play. Different package IDs mean
+        Android treats these as two entirely unrelated apps, no matter how similar their names
+        or icons look.
+      </p>
+    </section>
+
+    <section aria-labelledby="why-matters-heading">
+      <h2 id="why-matters-heading">Why this comparison matters</h2>
+      <p>
+        <strong>Unresolved information / naming pattern:</strong> Real-money rummy apps in
+        India frequently reuse short, generic names, so two unrelated publishers landing on
+        "Win Rummy" is not unusual and is not, by itself, evidence that either app copied or
+        is affiliated with the other. Package ID is the only reliable way to tell two
+        similarly-named Android apps apart — display names and icons can be reused freely by
+        anyone.
+      </p>
+      <p>
+        <strong>Disclosure:</strong> This site has not installed, inspected the manifest of,
+        or verified the permissions or signing certificate for the Google Play app
+        (<code>com.vtech.winrummy</code>). Everything about that app on this page is a
+        platform claim taken from its public store listing, not an independent finding. This
+        site's own verification work covers only the APK hosted on winrummyindia.com.
+      </p>
+    </section>
+
+    <section aria-labelledby="identity-comparison-heading">
+      <h2 id="identity-comparison-heading">Side-by-side identity comparison</h2>
+      <IdentityTable
+        rows={thisSiteRows}
+        headingLevel="h3"
+        heading="This site's Win Rummy APK"
+      />
+      <IdentityTable
+        rows={playStoreRows}
+        headingLevel="h3"
+        heading="The Win Rummy app on Google Play (not inspected by this site)"
+      />
+    </section>
+
+    <section aria-labelledby="confirm-which-heading">
+      <h2 id="confirm-which-heading">How to confirm which Win Rummy you actually have</h2>
+      <ul>
+        <li>
+          Check the package name on your device: Settings &gt; Apps &gt; Win Rummy &gt;
+          Advanced, which shows the app's package identifier.
+        </li>
+        <li>
+          Compare that value against <code>com.winrmy.joy.games</code> (this site's APK) or
+          <code>com.vtech.winrummy</code> (the Google Play app) — it will match exactly one of
+          the two.
+        </li>
+        <li>
+          On the Google Play listing specifically, the developer name should read
+          "V-Tech Studios." A listing showing a different developer name is a different app
+          again, not either of the two covered here.
+        </li>
+        <li>
+          Don't assume a referral code, bonus or saved progress carries over between the two
+          apps — see our <a href="/win-rummy-referral-code/">Win Rummy referral code page</a>
+          for how this site's own APK handles codes.
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <FaqList faqs={faqs} />
+    </section>
+
+    <section aria-labelledby="review-meta-heading">
+      <ReviewMeta
+        verificationScope="Package ID and Google Play listing name comparison. This site independently inspected only the APK hosted on winrummyindia.com (com.winrmy.joy.games) on 1 October 2026; the Google Play app (com.vtech.winrummy) was identified by name and package ID from its public store listing only, and was not installed or inspected."
+      />
+    </section>
+
+    <section aria-labelledby="internal-links-heading">
+      <InternalLinks
+        links={[
+          { label: "Win Rummy APK", href: "/win-rummy-apk/" },
+          { label: "Win Rummy App", href: "/win-rummy-app/" },
+          { label: "Win Rummy Review", href: "/win-rummy-review/" },
+          { label: "Win Rummy Official Website", href: "/win-rummy-official-website/" },
+          { label: "Win Rummy vs Yono Rummy", href: "/win-rummy-vs-yono-rummy/" },
+        ]}
+      />
+    </section>
+  </div>
+</BaseLayout>

@@ -8,24 +8,37 @@ import FaqList from "@components/FaqList.astro";
 import ReviewMeta from "@components/ReviewMeta.astro";
 import SourceList from "@components/SourceList.astro";
 import InternalLinks from "@components/InternalLinks.astro";
-import { UNKNOWN_VALUE } from "@app-types/content";
 import { SITE_SOURCES } from "@data/sources";
+import { APK_INSPECTION } from "@data/apkInspection";
 import type { Faq } from "@app-types/content";
 
 const identityRows = [
-  { label: "Package ID", value: UNKNOWN_VALUE },
-  { label: "Publisher", value: "WinRummy" },
-  { label: "Version", value: "1.0.0" },
-  { label: "File size", value: "35–53 MB" },
-  { label: "Android requirement", value: "3 GB RAM, 32 GB storage" },
-  { label: "Source domain", value: "winrummyindia.com" },
+  { label: "Package ID", value: APK_INSPECTION.packageId },
+  { label: "Publisher (platform claim)", value: "WinRummy" },
+  {
+    label: "Version",
+    value: `${APK_INSPECTION.versionName} (build ${APK_INSPECTION.versionCode})`,
+  },
+  {
+    label: "File size",
+    value: `${APK_INSPECTION.fileSizeLabel} (${APK_INSPECTION.fileSizeBytes.toLocaleString("en-IN")} bytes)`,
+  },
+  { label: "Minimum Android", value: APK_INSPECTION.minAndroid },
+  { label: "Target Android", value: APK_INSPECTION.targetAndroid },
+  { label: "Signing certificate", value: `Self-signed, ${APK_INSPECTION.signer.subject}` },
+  {
+    label: "Certificate validity",
+    value: `${APK_INSPECTION.signer.validFrom} to ${APK_INSPECTION.signer.validUntil}`,
+  },
+  { label: "APK hosted on", value: "winrummyindia.com" },
+  { label: "Inspected", value: APK_INSPECTION.inspectedAt },
 ];
 
 const faqs: readonly Faq[] = [
   {
     question: "Is the Win Rummy APK available on the Google Play Store?",
     answer:
-      "At the time of this review, the reviewed source distributes the APK directly rather than through the Google Play Store. This is a platform claim and can change without notice.",
+      "No. A different app with the same name is listed on Google Play under a different package ID. See our Win Rummy on Google Play comparison page for the full package ID, publisher and distribution breakdown.",
   },
   {
     question: "How do I check the APK's package ID before installing?",
@@ -35,19 +48,19 @@ const faqs: readonly Faq[] = [
   {
     question: "What permissions does the Win Rummy APK request?",
     answer:
-      "We list the general permission categories worth reviewing on our how-to-review-apk-permissions guide. We do not publish a permission manifest we have not independently verified.",
+      "Nine permissions, read from the file's manifest: internet and network-state access, vibration, wake lock, notifications, Firebase push messages, Google Services configuration, the advertising ID and the install referrer. It does not request SMS, contacts, call-log, location, camera, microphone or storage access.",
   },
   {
     question: "Is this APK download link official?",
     answer:
-      "We cannot confirm official status without direct evidence from the platform's own verified channels. Treat the verification status shown on this page as the current, honest answer.",
+      "The file is hosted by WinRummyIndia.com, which is not the Win Rummy operator. We can confirm what the file contains, but not that it is the operator's current official build. Compare the SHA-256 checksum and certificate fingerprint on this page with any copy you download elsewhere.",
   },
 ];
 ---
 
 <BaseLayout
-  title="Win Rummy APK: Version, Publisher & Download Information"
-  description="Check Win Rummy APK details including version, package ID, publisher, file source, Android requirements, permissions and external download information."
+  title="Win Rummy APK 1.0.1: Package ID, Permissions & SHA-256"
+  description="Win Rummy APK facts read from the file itself: package ID com.winrmy.joy.games, version 1.0.1, 38.7 MB, signing certificate, all 9 permissions and SHA-256 checksum."
   canonicalPath="/win-rummy-apk/"
 >
   <div class="container">
@@ -79,22 +92,41 @@ const faqs: readonly Faq[] = [
     </section>
 
     <section aria-labelledby="package-id-heading">
-      <h2 id="package-id-heading">Package ID</h2>
+      <h2 id="package-id-heading">What is the Win Rummy APK package ID?</h2>
       <p>
-        <strong>Unresolved information:</strong> A confirmed package identifier for the Win
-        Rummy APK could not be independently verified at the time of this review. Use our <a
+        <strong>Independently observed fact:</strong> The APK's manifest declares the package ID
+        <code>{APK_INSPECTION.packageId}</code>. If a file you download elsewhere shows a
+        different package ID, it is a different app. Our <a
           href="/app-verification/how-to-check-package-id/">package ID check guide</a
-        >
-        to inspect the file yourself before installing.
+        > shows how to confirm this yourself.
       </p>
+    </section>
+
+    <section aria-labelledby="signature-heading">
+      <h2 id="signature-heading">Who signed the Win Rummy APK?</h2>
+      <p>
+        <strong>Independently observed fact:</strong> The file is signed with a self-signed
+        certificate whose subject is <code>{APK_INSPECTION.signer.subject}</code>, valid from
+        {APK_INSPECTION.signer.validFrom} to {APK_INSPECTION.signer.validUntil}. Its SHA-256
+        fingerprint is:
+      </p>
+      <p><code class="hash">{APK_INSPECTION.signer.sha256Fingerprint}</code></p>
+      <p>
+        <strong>Unresolved information:</strong> A self-signed certificate does not name a
+        registered company, so it cannot tell you who operates the app. It does let you check
+        that future updates come from the same signer: Android refuses to install an update
+        signed with a different certificate.
+      </p>
+      <p>The SHA-256 checksum of the whole APK file is:</p>
+      <p><code class="hash">{APK_INSPECTION.sha256}</code></p>
     </section>
 
     <section aria-labelledby="publisher-heading">
       <h2 id="publisher-heading">Publisher</h2>
       <p>
-        <strong>Independently observed fact:</strong> Page metadata identifies the publisher as
-        WinRummy. This confirms the name shown in the app's own listing information; it does not
-        confirm a registered business entity behind that name. See our
+        <strong>Platform claim:</strong> The app's promotional material names the publisher as
+        WinRummy. The signing certificate (<code>{APK_INSPECTION.signer.subject}</code>) does not
+        match that name, and no registered business entity is identified behind either. See our
         <a href="/app-verification/how-to-check-app-publisher/">publisher-check guide</a>
         if you want to verify this yourself.
       </p>
@@ -103,28 +135,55 @@ const faqs: readonly Faq[] = [
     <section aria-labelledby="version-heading">
       <h2 id="version-heading">Version and file details</h2>
       <p>
-        <strong>Independently observed fact:</strong> Page metadata lists the current version as
-        1.0.0 and a file size of 35–53 MB. Version numbers and file size are set by the platform
-        and can change between releases, so treat this as a point-in-time check rather than a
-        permanent value.
+        <strong>Independently observed fact:</strong> The hosted file is version
+        {APK_INSPECTION.versionName} (build {APK_INSPECTION.versionCode}) and is
+        {APK_INSPECTION.fileSizeLabel}. Earlier promotional material described version 1.0.0 and
+        a 35–53 MB file; the file itself is the more reliable source.
       </p>
     </section>
 
     <section aria-labelledby="android-req-heading">
       <h2 id="android-req-heading">Android requirements</h2>
       <p>
-        <strong>Independently observed fact:</strong> Page metadata lists a minimum device
-        requirement of 3 GB RAM and 32 GB of storage. Requirements can change between releases,
-        so confirm the figure shown on the download page itself before installing.
+        <strong>Independently observed fact:</strong> The manifest sets a minimum of
+        {APK_INSPECTION.minAndroid} and targets {APK_INSPECTION.targetAndroid}. Promotional
+        material also mentions 3 GB RAM and 32 GB storage; that figure is a platform claim and is
+        not enforced by the file.
       </p>
     </section>
 
     <section aria-labelledby="permissions-heading">
-      <h2 id="permissions-heading">Permissions</h2>
+      <h2 id="permissions-heading">What permissions does the Win Rummy APK request?</h2>
       <p>
-        Review every permission the APK requests during installation. Permissions with no
-        clear relationship to a card-game app — such as SMS, call-log or contact access —
-        are a reason to pause and investigate further. See our
+        <strong>Independently observed fact:</strong> The manifest requests
+        {APK_INSPECTION.permissions.length} permissions. None give access to SMS, contacts,
+        call logs, location, camera, microphone or files.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Permission</th>
+              <th scope="col">What it allows</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              APK_INSPECTION.permissions.map((permission) => (
+                <tr>
+                  <td>
+                    <code>{permission.name}</code>
+                  </td>
+                  <td>{permission.purpose}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p>
+        If a copy you download elsewhere asks for more than this, especially SMS, call-log or
+        contact access, do not install it. See our
         <a href="/app-verification/how-to-review-apk-permissions/"
           >permissions review guide</a
         >.
@@ -141,12 +200,12 @@ const faqs: readonly Faq[] = [
     </section>
 
     <section aria-labelledby="source-domain-heading">
-      <h2 id="source-domain-heading">Source-domain verification</h2>
+      <h2 id="source-domain-heading">Where the file is hosted</h2>
       <p>
-        <strong>Independently observed fact:</strong> Page metadata names winrummyindia.com as
-        the source domain. Still confirm the download domain matches what the platform itself
-        names as its official source, and check the spelling character by character before
-        installing. See our
+        <strong>Independently observed fact:</strong> The download button on this page serves
+        the file directly from winrummyindia.com, which is not the Win Rummy operator. If you
+        download from any other domain, compare the package ID, certificate fingerprint and
+        SHA-256 checksum with the values on this page before installing. See our
         <a href="/app-verification/how-to-identify-fake-download-links/"
           >fake download link guide</a
         >.
@@ -158,17 +217,25 @@ const faqs: readonly Faq[] = [
     </section>
 
     <section aria-labelledby="apk-download-title-compact">
-      <h2 id="apk-download-title-compact" class="visually-hidden">APK source (repeat)</h2>
+      <h2 id="apk-download-title-compact" class="visually-hidden">
+        Download the Win Rummy APK file
+      </h2>
       <ApkDownloadBox headingLevel="h3" compact headingId="apk-download-title-repeat" />
     </section>
 
     <section aria-labelledby="version-history-heading">
       <h2 id="version-history-heading">Version history</h2>
+      <ul>
+        <li>
+          <strong>{APK_INSPECTION.inspectedAt}:</strong> version {APK_INSPECTION.versionName}
+          (build {APK_INSPECTION.versionCode}), {APK_INSPECTION.fileSizeLabel}, SHA-256
+          <code>{APK_INSPECTION.sha256.slice(0, 12)}…</code>. First direct inspection of the
+          hosted file.
+        </li>
+      </ul>
       <p>
-        We have not yet independently logged a verified version history for this APK. This
-        section will be updated with dated entries once version changes are confirmed. See <a
-          href="/updates/">Updates</a
-        > for the latest dated notes.
+        New entries are added when the hosted file changes. See <a href="/updates/">Updates</a>
+        for dated notes.
       </p>
     </section>
 
@@ -182,7 +249,7 @@ const faqs: readonly Faq[] = [
 
     <section aria-labelledby="review-meta-heading">
       <ReviewMeta
-        verificationScope="External APK source page, stated file details and publicly available permission categories. No file was installed or executed as part of this review."
+        verificationScope="The APK file hosted on winrummyindia.com, inspected on 1 October 2026: manifest (package ID, version, SDK levels, permissions), signing certificate and SHA-256 checksum. The app was not installed or run, and no account was created."
       />
     </section>
 
@@ -201,3 +268,11 @@ const faqs: readonly Faq[] = [
     </section>
   </div>
 </BaseLayout>
+
+<style>
+  .hash {
+    display: block;
+    word-break: break-all;
+    font-size: 0.875rem;
+  }
+</style>

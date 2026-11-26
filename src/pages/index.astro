@@ -15,6 +15,7 @@ import { APP_FACTS } from "@data/appFacts";
 import { LISTED_GAMES } from "@data/games";
 import { HOMEPAGE_FAQS } from "@data/faqs";
 import { SITE_CONFIG } from "@config/site";
+import { APK_INSPECTION } from "@data/apkInspection";
 import { UNKNOWN_VALUE } from "@app-types/content";
 import { getUpdateImage } from "@lib/updateImages";
 
@@ -29,13 +30,14 @@ const latestUpdates = allUpdates
 const identityRows = [
   { label: "Domain reviewed", value: "winrummyindia.com" },
   { label: "App name", value: "Win Rummy" },
-  { label: "Package ID", value: UNKNOWN_VALUE },
-  { label: "Publisher", value: "WinRummy" },
+  { label: "Package ID", value: APK_INSPECTION.packageId },
+  { label: "Version", value: `${APK_INSPECTION.versionName} (build ${APK_INSPECTION.versionCode})` },
+  { label: "Publisher (platform claim)", value: "WinRummy" },
+  { label: "Signing certificate", value: `Self-signed, ${APK_INSPECTION.signer.subject}` },
   { label: "Privacy-policy owner", value: UNKNOWN_VALUE },
   { label: "Support contact", value: UNKNOWN_VALUE },
-  { label: "Source domain", value: "winrummyindia.com" },
-  { label: "File signature status", value: UNKNOWN_VALUE },
-  { label: "Last checked", value: SITE_CONFIG.lastReviewed },
+  { label: "APK hosted on", value: "winrummyindia.com" },
+  { label: "Last checked", value: APK_INSPECTION.inspectedAt },
 ];
 ---
 
@@ -46,13 +48,13 @@ const identityRows = [
 >
   <div class="container">
     <Hero
-      heading="Win Rummy India: App Information and Safety Guide"
+      heading="Win Rummy in India: App Facts, Safety Checks and Legal Status"
       paragraphs={[
         "WinRummyIndia.com is an independent information resource covering the Win Rummy name, app access, APK details, listed games and safety checks for users in India.",
         "We separate what the platform claims from what we could independently confirm, and we mark unresolved details clearly rather than guessing.",
       ]}
       lastReviewed={SITE_CONFIG.lastReviewed}
-      primaryCta={{ label: "View App Information", href: "/win-rummy-app/" }}
+      primaryCta={{ label: "Is Win Rummy Real or Fake?", href: "/win-rummy-review/" }}
       secondaryCta={{ label: "Check APK Details", href: "/win-rummy-apk/" }}
     />
 
@@ -67,23 +69,29 @@ const identityRows = [
         platform aimed at Indian users, distributed as an APK file outside the Google Play Store.
       </p>
       <p>
-        <strong>Independently observed fact:</strong> The reviewed page currently lists an external
-        APK download rather than a Play Store listing, and states a set of game categories on
-        its own marketing pages. Page metadata lists the publisher as WinRummy, version 1.0.0,
-        a file size of 35–53 MB, and a minimum device requirement of 3 GB RAM and 32 GB storage.
+        <strong>Independently observed fact:</strong> We inspected the APK file hosted on this
+        site on {APK_INSPECTION.inspectedAt}. Its package ID is
+        <code>{APK_INSPECTION.packageId}</code>, version {APK_INSPECTION.versionName}, file size
+        {APK_INSPECTION.fileSizeLabel}, and it runs on {APK_INSPECTION.minAndroid} or later. It
+        is signed with a self-signed certificate ({APK_INSPECTION.signer.subject}) and requests
+        {APK_INSPECTION.permissions.length} permissions, none of which give access to SMS,
+        contacts, call logs, location or storage.
       </p>
       <p>
-        <strong>Unresolved information:</strong> A matching package ID and code-signing detail
-        could not be independently confirmed at the time of this review.
+        <strong>Unresolved information:</strong> The certificate does not identify a registered
+        company, so the business behind the app is still not independently verified. A
+        different app also called "Win Rummy" is listed on Google Play — see our
+        <a href="/win-rummy-play-store/">Win Rummy on Google Play</a> comparison before
+        assuming it's the app described here.
       </p>
     </section>
 
     <section aria-labelledby="identity-table-heading">
-      <IdentityTable rows={identityRows} heading="Identity section" />
+      <IdentityTable rows={identityRows} heading="Win Rummy app identity: package ID, version and signature" />
     </section>
 
     <section aria-labelledby="games-heading">
-      <h2 id="games-heading">Games section</h2>
+      <h2 id="games-heading">What games does Win Rummy list?</h2>
       <p>The platform lists the following game categories on its own pages.</p>
       <div class="card-grid">
         {LISTED_GAMES.map((game) => <GameCard game={game} />)}
@@ -95,15 +103,36 @@ const identityRows = [
     </section>
 
     <section aria-labelledby="india-info-heading">
-      <h2 id="india-info-heading">India regulatory information</h2>
+      <h2 id="india-info-heading">Is Win Rummy legal in India?</h2>
       <p>
-        Online rummy is generally treated as a game of skill in most Indian states, but
-        rules vary by state, continue to evolve, and are not the same as a guarantee of
-        legality for any specific platform. We do not make absolute legal guarantees.
+        Not for real money. Since 1 May 2026, the Promotion and Regulation of Online Gaming
+        Act, 2025 bans all online money games in India, whether based on skill, chance or
+        both, and bars banks and payment apps from processing related transactions. That
+        includes real-money rummy on apps like Win Rummy. This is general information, not
+        legal advice.
       </p>
       <p>
-        <a href="/win-rummy-legal-india/">Read our full India legal information page →</a>
+        <a href="/win-rummy-legal-india/">Read what the Online Gaming Act covers →</a>
       </p>
+    </section>
+
+    <section aria-labelledby="guides-heading">
+      <h2 id="guides-heading">Win Rummy guides</h2>
+      <p class="guide-strip">
+        <strong>Already installed?</strong>
+        <a href="/win-rummy-login/">Login help</a>
+        <a href="/win-rummy-support/">Support and fake numbers</a>
+        <a href="/win-rummy-withdrawal/">Withdrawal problems</a>
+        <a href="/win-rummy-referral-code/">Referral codes</a>
+      </p>
+      <ul class="guide-list">
+        <li><a href="/win-rummy-review/">Win Rummy review: real or fake?</a></li>
+        <li><a href="/win-rummy-download/">How to download and install Win Rummy</a></li>
+        <li><a href="/win-rummy-official-website/">Win Rummy official website check</a></li>
+        <li><a href="/win-rummy-safety/">Win Rummy safety checklist</a></li>
+        <li><a href="/win-rummy-strategy/">How to win at rummy: strategy guide</a></li>
+        <li><a href="/win-rummy-vs-yono-rummy/">Win Rummy vs Yono Rummy</a></li>
+      </ul>
     </section>
 
     <section aria-labelledby="updates-heading">
@@ -145,3 +174,36 @@ const identityRows = [
     </section>
   </div>
 </BaseLayout>
+
+<style>
+  .guide-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    background: var(--color-info-bg);
+    border-radius: var(--radius-card);
+    padding: 0.75rem 1rem;
+  }
+
+  .guide-strip a,
+  .guide-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .guide-list {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    padding-left: 1.25rem;
+  }
+
+  @media (min-width: 40rem) {
+    .guide-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
